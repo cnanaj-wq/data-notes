@@ -106,12 +106,6 @@ docs/                pause, resume, troubleshooting
 INDEX.md             generated index, by domain and month
 ```
 
-## Limits
-
-- Checks cover form and confidentiality. Technical accuracy is verified by human review.
-- Secret detection relies on known patterns; an unusual format can slip through. Keep the banned-word list up to date.
-- GitHub may delay a scheduled run by a few minutes under load, and suspends scheduled workflows of a public repository after 60 days without activity; one published note is enough to prevent it.
-
 ## Contributing, security, license
 
 [Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · Code under [MIT](LICENSE), notes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

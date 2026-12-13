@@ -110,12 +110,6 @@ docs/                pause, reprise, diagnostic
 INDEX.md             index généré, par domaine et par mois
 ```
 
-## Limites
-
-- Le contrôle porte sur la forme et la confidentialité. La justesse technique d'une note reste vérifiée par la relecture humaine.
-- La détection de secrets repose sur des motifs connus : un secret au format inhabituel peut passer. La liste de mots interdits est à tenir à jour.
-- GitHub peut décaler un déclenchement planifié de quelques minutes à forte charge. GitHub suspend aussi les workflows planifiés d'un dépôt public sans activité pendant 60 jours ; une note publiée suffit à l'éviter.
-
 ## Nouveautés
 
 - **2026-12-13 · v1.1.0** : publication par GitHub Actions à 19 h (Paris), file d'attente avec validation humaine, alternance des 8 domaines, contrôles anti-doublons et anti-secrets, journal annuel, pause et reprise.
