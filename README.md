@@ -82,6 +82,7 @@ flowchart LR
 
 ```
 notes/AAAA/MM/   une note par fichier, en Markdown
+img/             visuels du README et generer_entete.py (bandeau)
 scripts/         notes.py (créer, vérifier, indexer, publier) et planifier.ps1 (tâche Windows)
 tests/           tests pytest du script
 docs/            mise en place de l'automatisation

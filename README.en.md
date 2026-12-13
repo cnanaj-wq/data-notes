@@ -80,6 +80,7 @@ flowchart LR
 
 ```
 notes/YYYY/MM/   one note per file, Markdown
+img/             README visuals and generer_entete.py (banner)
 scripts/         notes.py (create, check, index, publish) and planifier.ps1 (Windows task)
 tests/           pytest tests for the script
 docs/            automation setup

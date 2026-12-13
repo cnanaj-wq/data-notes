@@ -1,0 +1,109 @@
+"""Génère img/entete.svg et img/entete-sombre.svg (bandeau du README)."""
+
+from pathlib import Path
+
+DOMAINES = [
+    (
+        "Business Intelligence",
+        ["QlikView", "Qlik Sense", "Qlik Cloud", "Power BI", "Spotfire", "IronPython"],
+    ),
+    (
+        "Data Engineering",
+        ["Python", "SQL", "Apache Airflow", "PostgreSQL", "BigQuery", "ETL", "Data Quality"],
+    ),
+    (
+        "Software Engineering",
+        [
+            "FastAPI",
+            "React",
+            "Next.js",
+            "TypeScript",
+            "Tailwind",
+            "Pydantic",
+            "Pytest",
+            "Playwright",
+        ],
+    ),
+    ("Cloud", ["AWS", "GCP", "Cloud Run", "Docker", "Kubernetes", "Terraform"]),
+    ("GenAI", ["OpenAI", "Claude", "Mistral", "Ollama", "RAG", "pgvector"]),
+    ("Agentic AI", ["LangGraph", "LangChain", "MCP", "Agents Hermes", "Human-in-the-loop"]),
+    ("DataOps", ["GitHub Actions", "Grafana", "Prometheus", "OpenTelemetry", "FinOps"]),
+]
+THEMES = {
+    "entete-sombre.svg": {
+        "fond": "#000000",
+        "carte": "#0d1117",
+        "titre": "#f0f6fc",
+        "texte": "#9198a1",
+        "trait": "#30363d",
+        "petit": "#7d8590",
+    },
+    "entete.svg": {
+        "fond": "#f6f8fa",
+        "carte": "#ffffff",
+        "titre": "#1f2328",
+        "texte": "#59636e",
+        "trait": "#d0d7de",
+        "petit": "#6e7781",
+    },
+}
+X0, LARG_COL, COLS, T_DOM, T_TECH, INTERLIGNE = 100, 270, 4, 21, 16, 22
+
+
+def largeur(texte: str, taille: int) -> float:
+    return sum(0.3 if c in " ·.il|I" else 0.56 for c in texte) * taille
+
+
+def couper(techs: list[str], maxi: float) -> list[str]:
+    lignes, courante = [], ""
+    for t in techs:
+        essai = f"{courante} · {t}" if courante else t
+        if largeur(essai, T_TECH) <= maxi:
+            courante = essai
+        else:
+            lignes.append(courante)
+            courante = t
+    return lignes + [courante]
+
+
+def esc(s: str) -> str:
+    return s.replace("&", "&amp;")
+
+
+def svg(c: dict) -> str:
+    blocs, y_rang, hauteur_rang = [], 375, 0
+    for i, (dom, techs) in enumerate(DOMAINES):
+        col = i % COLS
+        if col == 0 and i:
+            y_rang += hauteur_rang + 50
+            hauteur_rang = 0
+        x = X0 + col * LARG_COL
+        lignes = couper(techs, LARG_COL - 30)
+        blocs.append(
+            f'<text x="{x}" y="{y_rang}" font-size="{T_DOM}" font-weight="600" fill="{c["titre"]}">{esc(dom)}</text>'
+        )
+        for j, l in enumerate(lignes):
+            blocs.append(
+                f'<text x="{x}" y="{y_rang + 28 + j * INTERLIGNE}" font-size="{T_TECH}" fill="{c["petit"]}">{esc(l)}</text>'
+            )
+        hauteur_rang = max(hauteur_rang, 28 + (len(lignes) - 1) * INTERLIGNE)
+    h = y_rang + hauteur_rang + 70
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="{h + 40}" viewBox="0 0 1280 {h + 40}">
+  <rect width="1280" height="{h + 40}" fill="{c["fond"]}"/>
+  <rect x="40" y="40" width="1200" height="{h - 40}" rx="28" fill="{c["carte"]}"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="100" y="135" font-size="28" font-weight="600" fill="#2f81f7" letter-spacing="1.5">DATA &amp; AI SOLUTIONS ENGINEERING</text>
+    <text x="100" y="215" font-size="54" font-weight="700" fill="{c["titre"]}">Du besoin métier à la solution technique.</text>
+    <text x="100" y="280" font-size="27" fill="{c["texte"]}">Conception, développement et déploiement de solutions Data &amp; IA appliquées aux métiers.</text>
+    <rect x="100" y="320" width="1080" height="2" fill="{c["trait"]}"/>
+    {chr(10).join("    " + b for b in blocs).strip()}
+  </g>
+</svg>
+"""
+
+
+if __name__ == "__main__":
+    ici = Path(__file__).parent
+    for nom, couleurs in THEMES.items():
+        (ici / nom).write_text(svg(couleurs), encoding="utf-8", newline="\n")
+        print(f"{nom} généré")
