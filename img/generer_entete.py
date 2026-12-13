@@ -2,32 +2,42 @@
 
 from pathlib import Path
 
+# Chaque domaine : une liste de groupes ; chaque groupe commence une nouvelle ligne
+# et passe lui-même à la ligne s'il dépasse la largeur de la colonne.
 DOMAINES = [
     (
         "Business Intelligence",
-        ["QlikView", "Qlik Sense", "Qlik Cloud", "Power BI", "Spotfire", "IronPython"],
+        [["QlikView", "Qlik Sense", "Qlik Cloud"], ["Power BI", "Spotfire", "IronPython"]],
     ),
     (
         "Data Engineering",
-        ["Python", "SQL", "Apache Airflow", "PostgreSQL", "BigQuery", "ETL", "Data Quality"],
+        [
+            ["Python", "SQL", "Apache Airflow"],
+            ["PostgreSQL", "BigQuery", "Snowflake"],
+            ["ETL", "Data Quality"],
+        ],
     ),
     (
         "Software Engineering",
         [
-            "FastAPI",
-            "React",
-            "Next.js",
-            "TypeScript",
-            "Tailwind",
-            "Pydantic",
-            "Pytest",
-            "Playwright",
+            ["FastAPI", "React", "Next.js"],
+            ["TypeScript", "Tailwind", "Pydantic"],
+            ["Pytest", "Playwright"],
         ],
     ),
-    ("Cloud", ["AWS", "GCP", "Cloud Run", "Docker", "Kubernetes", "Terraform"]),
-    ("GenAI", ["OpenAI", "Claude", "Mistral", "Ollama", "RAG", "pgvector"]),
-    ("Agentic AI", ["LangGraph", "LangChain", "MCP", "Agents Hermes", "Human-in-the-loop"]),
-    ("DataOps", ["GitHub Actions", "Grafana", "Prometheus", "OpenTelemetry", "FinOps"]),
+    (
+        "Cloud",
+        [
+            ["AWS", "GCP", "Cloud Run", "Cloud Shell"],
+            ["Cloud Build", "Artifact Registry"],
+            ["Secret Manager", "Cloudflare R2"],
+            ["Vercel", "Docker"],
+            ["Kubernetes", "Terraform"],
+        ],
+    ),
+    ("GenAI", [["OpenAI", "Claude", "Mistral", "Ollama"], ["RAG", "pgvector", "Docling"]]),
+    ("Agentic AI", [["LangGraph", "LangChain"], ["MCP", "Agents Hermes"], ["Human-in-the-loop"]]),
+    ("DataOps", [["GitHub Actions", "Grafana"], ["Prometheus", "OpenTelemetry"], ["FinOps"]]),
 ]
 THEMES = {
     "entete-sombre.svg": {
@@ -51,7 +61,7 @@ X0, LARG_COL, COLS, T_DOM, T_TECH, INTERLIGNE = 100, 270, 4, 21, 16, 22
 
 
 def largeur(texte: str, taille: int) -> float:
-    return sum(0.3 if c in " ·.il|I" else 0.56 for c in texte) * taille
+    return sum(0.27 if c in " ·.il|I" else 0.5 for c in texte) * taille
 
 
 def couper(techs: list[str], maxi: float) -> list[str]:
@@ -78,7 +88,7 @@ def svg(c: dict) -> str:
             y_rang += hauteur_rang + 50
             hauteur_rang = 0
         x = X0 + col * LARG_COL
-        lignes = couper(techs, LARG_COL - 30)
+        lignes = [ligne for groupe in techs for ligne in couper(groupe, LARG_COL - 22)]
         blocs.append(
             f'<text x="{x}" y="{y_rang}" font-size="{T_DOM}" font-weight="600" fill="{c["titre"]}">{esc(dom)}</text>'
         )

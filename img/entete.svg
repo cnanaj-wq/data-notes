@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="679" viewBox="0 0 1280 679">
-  <rect width="1280" height="679" fill="#f6f8fa"/>
-  <rect x="40" y="40" width="1200" height="599" rx="28" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="723" viewBox="0 0 1280 723">
+  <rect width="1280" height="723" fill="#f6f8fa"/>
+  <rect x="40" y="40" width="1200" height="643" rx="28" fill="#ffffff"/>
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <text x="100" y="135" font-size="28" font-weight="600" fill="#2f81f7" letter-spacing="1.5">DATA &amp; AI SOLUTIONS ENGINEERING</text>
     <text x="100" y="215" font-size="54" font-weight="700" fill="#1f2328">Du besoin métier à la solution technique.</text>
@@ -8,29 +8,31 @@
     <rect x="100" y="320" width="1080" height="2" fill="#d0d7de"/>
     <text x="100" y="375" font-size="21" font-weight="600" fill="#1f2328">Business Intelligence</text>
     <text x="100" y="403" font-size="16" fill="#6e7781">QlikView · Qlik Sense · Qlik Cloud</text>
-    <text x="100" y="425" font-size="16" fill="#6e7781">Power BI · Spotfire</text>
-    <text x="100" y="447" font-size="16" fill="#6e7781">IronPython</text>
+    <text x="100" y="425" font-size="16" fill="#6e7781">Power BI · Spotfire · IronPython</text>
     <text x="370" y="375" font-size="21" font-weight="600" fill="#1f2328">Data Engineering</text>
     <text x="370" y="403" font-size="16" fill="#6e7781">Python · SQL · Apache Airflow</text>
-    <text x="370" y="425" font-size="16" fill="#6e7781">PostgreSQL · BigQuery · ETL</text>
-    <text x="370" y="447" font-size="16" fill="#6e7781">Data Quality</text>
+    <text x="370" y="425" font-size="16" fill="#6e7781">PostgreSQL · BigQuery · Snowflake</text>
+    <text x="370" y="447" font-size="16" fill="#6e7781">ETL · Data Quality</text>
     <text x="640" y="375" font-size="21" font-weight="600" fill="#1f2328">Software Engineering</text>
     <text x="640" y="403" font-size="16" fill="#6e7781">FastAPI · React · Next.js</text>
-    <text x="640" y="425" font-size="16" fill="#6e7781">TypeScript · Tailwind</text>
-    <text x="640" y="447" font-size="16" fill="#6e7781">Pydantic · Pytest · Playwright</text>
+    <text x="640" y="425" font-size="16" fill="#6e7781">TypeScript · Tailwind · Pydantic</text>
+    <text x="640" y="447" font-size="16" fill="#6e7781">Pytest · Playwright</text>
     <text x="910" y="375" font-size="21" font-weight="600" fill="#1f2328">Cloud</text>
-    <text x="910" y="403" font-size="16" fill="#6e7781">AWS · GCP · Cloud Run · Docker</text>
-    <text x="910" y="425" font-size="16" fill="#6e7781">Kubernetes · Terraform</text>
-    <text x="100" y="497" font-size="21" font-weight="600" fill="#1f2328">GenAI</text>
-    <text x="100" y="525" font-size="16" fill="#6e7781">OpenAI · Claude · Mistral</text>
-    <text x="100" y="547" font-size="16" fill="#6e7781">Ollama · RAG · pgvector</text>
-    <text x="370" y="497" font-size="21" font-weight="600" fill="#1f2328">Agentic AI</text>
-    <text x="370" y="525" font-size="16" fill="#6e7781">LangGraph · LangChain · MCP</text>
-    <text x="370" y="547" font-size="16" fill="#6e7781">Agents Hermes</text>
-    <text x="370" y="569" font-size="16" fill="#6e7781">Human-in-the-loop</text>
-    <text x="640" y="497" font-size="21" font-weight="600" fill="#1f2328">DataOps</text>
-    <text x="640" y="525" font-size="16" fill="#6e7781">GitHub Actions · Grafana</text>
-    <text x="640" y="547" font-size="16" fill="#6e7781">Prometheus · OpenTelemetry</text>
-    <text x="640" y="569" font-size="16" fill="#6e7781">FinOps</text>
+    <text x="910" y="403" font-size="16" fill="#6e7781">AWS · GCP · Cloud Run · Cloud Shell</text>
+    <text x="910" y="425" font-size="16" fill="#6e7781">Cloud Build · Artifact Registry</text>
+    <text x="910" y="447" font-size="16" fill="#6e7781">Secret Manager · Cloudflare R2</text>
+    <text x="910" y="469" font-size="16" fill="#6e7781">Vercel · Docker</text>
+    <text x="910" y="491" font-size="16" fill="#6e7781">Kubernetes · Terraform</text>
+    <text x="100" y="541" font-size="21" font-weight="600" fill="#1f2328">GenAI</text>
+    <text x="100" y="569" font-size="16" fill="#6e7781">OpenAI · Claude · Mistral · Ollama</text>
+    <text x="100" y="591" font-size="16" fill="#6e7781">RAG · pgvector · Docling</text>
+    <text x="370" y="541" font-size="21" font-weight="600" fill="#1f2328">Agentic AI</text>
+    <text x="370" y="569" font-size="16" fill="#6e7781">LangGraph · LangChain</text>
+    <text x="370" y="591" font-size="16" fill="#6e7781">MCP · Agents Hermes</text>
+    <text x="370" y="613" font-size="16" fill="#6e7781">Human-in-the-loop</text>
+    <text x="640" y="541" font-size="21" font-weight="600" fill="#1f2328">DataOps</text>
+    <text x="640" y="569" font-size="16" fill="#6e7781">GitHub Actions · Grafana</text>
+    <text x="640" y="591" font-size="16" fill="#6e7781">Prometheus · OpenTelemetry</text>
+    <text x="640" y="613" font-size="16" fill="#6e7781">FinOps</text>
   </g>
 </svg>
