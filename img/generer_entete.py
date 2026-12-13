@@ -28,11 +28,10 @@ DOMAINES = [
     (
         "Cloud",
         [
-            ["AWS", "GCP", "Cloud Run", "Cloud Shell"],
-            ["Cloud Build", "Artifact Registry"],
-            ["Secret Manager", "Cloudflare R2"],
-            ["Vercel", "Docker"],
-            ["Kubernetes", "Terraform"],
+            ["AWS", "GCP", "Kubernetes", "Terraform"],
+            ["Cloud Run", "Cloud Shell", "Cloud Build"],
+            ["Artifact Registry", "Secret Manager"],
+            ["Cloudflare R2", "Vercel", "Docker"],
         ],
     ),
     ("GenAI", [["OpenAI", "Claude", "Mistral", "Ollama"], ["RAG", "pgvector", "Docling"]]),
