@@ -1,94 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
-  <rect width="1280" height="640" fill="#0d1117"/>
-  <text x="96" y="210" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#2f81f7" font-weight="600" letter-spacing="4">DATA-NOTES</text>
-  <text x="96" y="290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="58" fill="#f0f6fc" font-weight="700">Une note data réelle,</text>
-  <text x="96" y="360" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="58" fill="#f0f6fc" font-weight="700">publiée automatiquement.</text>
-  <text x="96" y="430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#9198a1">Qlik · Power BI · Data Engineering · GenAI · Agentic AI · BI augmentée</text>
-  <g transform="translate(860,170)">
-    <rect x="0" y="0" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="0" y="28" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="0" y="56" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="0" y="84" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="0" y="112" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="0" y="140" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="0" y="168" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="28" y="0" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="28" y="28" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="28" y="56" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="28" y="84" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="28" y="112" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="28" y="140" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="28" y="168" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="56" y="0" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="56" y="28" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="56" y="56" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="56" y="84" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="56" y="112" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="56" y="140" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="56" y="168" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="84" y="0" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="84" y="28" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="84" y="56" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="84" y="84" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="84" y="112" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="84" y="140" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="84" y="168" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="112" y="0" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="112" y="28" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="112" y="56" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="112" y="84" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="112" y="112" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="112" y="140" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="112" y="168" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="140" y="0" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="140" y="28" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="140" y="56" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="140" y="84" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="140" y="112" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="140" y="140" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="140" y="168" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="168" y="0" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="168" y="28" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="168" y="56" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="168" y="84" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="168" y="112" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="168" y="140" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="168" y="168" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="196" y="0" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="196" y="28" width="22" height="22" rx="4" fill="#26a641"/>
-    <rect x="196" y="56" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="196" y="84" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="196" y="112" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="196" y="140" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="196" y="168" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="224" y="0" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="224" y="28" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="224" y="56" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="224" y="84" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="224" y="112" width="22" height="22" rx="4" fill="#26a641"/>
-    <rect x="224" y="140" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="224" y="168" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="252" y="0" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="252" y="28" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="252" y="56" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="252" y="84" width="22" height="22" rx="4" fill="#26a641"/>
-    <rect x="252" y="112" width="22" height="22" rx="4" fill="#26a641"/>
-    <rect x="252" y="140" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="252" y="168" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="280" y="0" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="280" y="28" width="22" height="22" rx="4" fill="#26a641"/>
-    <rect x="280" y="56" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="280" y="84" width="22" height="22" rx="4" fill="#39d353"/>
-    <rect x="280" y="112" width="22" height="22" rx="4" fill="#26a641"/>
-    <rect x="280" y="140" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="280" y="168" width="22" height="22" rx="4" fill="#0e4429"/>
-    <rect x="308" y="0" width="22" height="22" rx="4" fill="#26a641"/>
-    <rect x="308" y="28" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="308" y="56" width="22" height="22" rx="4" fill="#006d32"/>
-    <rect x="308" y="84" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="308" y="112" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="308" y="140" width="22" height="22" rx="4" fill="#161b22"/>
-    <rect x="308" y="168" width="22" height="22" rx="4" fill="#26a641"/>
+  <rect width="1280" height="640" fill="#000000"/>
+  <rect x="40" y="40" width="1200" height="560" rx="28" fill="#0d1117"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="100" y="170" font-size="28" font-weight="600" fill="#2f81f7" letter-spacing="1.5">DATA &amp; AI SOLUTIONS ENGINEERING</text>
+    <text x="100" y="262" font-size="54" font-weight="700" fill="#f0f6fc">Du besoin métier à la solution technique.</text>
+    <text x="100" y="335" font-size="27" fill="#9198a1">Conception, développement et déploiement de solutions Data &amp; IA appliquées aux métiers.</text>
+    <rect x="100" y="390" width="1080" height="2" fill="#30363d"/>
+    <text x="100" y="462" font-size="23" fill="#9198a1">Business Intelligence · Data Engineering · Software Engineering · Cloud · GenAI · Agentic AI · DataOps</text>
+    <text x="100" y="520" font-size="19" fill="#7d8590">QlikView · Qlik Sense · Qlik Cloud · Power BI · Spotfire · Python · SQL · Airflow · Docker · AWS · GCP · RAG · MCP</text>
   </g>
-  <text x="860" y="420" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#9198a1">1 case verte = 1 note qu'on peut ouvrir</text>
 </svg>

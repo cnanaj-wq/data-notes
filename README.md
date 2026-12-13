@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/entete-sombre.svg" />
-    <img src="img/entete.svg" alt="data-notes : une note data réelle, publiée automatiquement" width="100%" />
+    <img src="img/entete.svg" alt="Data &amp; AI Solutions Engineering : du besoin métier à la solution technique" width="100%" />
   </picture>
 </p>
 
