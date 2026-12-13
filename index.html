@@ -10,7 +10,6 @@ title: data-notes
 <div id="langue-en" lang="en" hidden>
 {{ en | markdownify | replace: 'href="README.md"', 'href="#fr"' | replace: 'href="README.en.md"', 'href="#en"' | replace: '.md"', '.html"' | replace: '.md#', '.html#' }}
 </div>
-<style>pre.mermaid{background:none;text-align:center;padding:0}pre.mermaid svg{width:100%;height:auto}</style>
 <script>
   // Bascule FR / EN sur la même page, sans rechargement ; le choix est retenu.
   (function () {
@@ -39,23 +38,4 @@ title: data-notes
     var depart = location.hash === "#en" ? "en" : (localStorage.getItem("langue") || "fr");
     afficher(depart);
   })();
-</script>
-<script type="module">
-  // Dessine les schémas Mermaid (GitHub Pages ne le fait pas seul).
-  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-  const sombre = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  mermaid.initialize({ startOnLoad: false, theme: sombre ? "dark" : "default",
-    themeVariables: { fontSize: "18px" }, flowchart: { useMaxWidth: true, padding: 16 } });
-  document.querySelectorAll("code.language-mermaid").forEach((code) => {
-    const bloc = document.createElement("pre");
-    bloc.className = "mermaid";
-    bloc.textContent = code.textContent;
-    (code.closest("div.highlighter-rouge") || code.parentElement).replaceWith(bloc);
-  });
-  const dessiner = () => {
-    const actif = document.querySelector("#langue-fr:not([hidden]), #langue-en:not([hidden])");
-    if (actif) mermaid.run({ nodes: actif.querySelectorAll("pre.mermaid:not([data-processed])") });
-  };
-  dessiner();
-  new MutationObserver(dessiner).observe(document.getElementById("langue-en"), { attributes: true, attributeFilter: ["hidden"] });
 </script>

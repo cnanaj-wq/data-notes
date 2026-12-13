@@ -20,7 +20,6 @@
 <p align="center">
   <a href="INDEX.md"><b>Lire les notes</b></a>
   &nbsp;·&nbsp; <a href="#démarrage-rapide">Démarrage</a>
-  &nbsp;·&nbsp; <a href="#architecture">Fonctionnement</a>
   &nbsp;·&nbsp; <a href="docs/automatisation.md">Automatisation</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Nouveautés</a>
 </p>
@@ -45,21 +44,11 @@ Chaque mission apporte des solutions qu'on oublie six mois plus tard : un motif 
 |---|---|---|
 | Notes publiées | 1 | [`notes/`](notes/) |
 | Domaines alternés | 8 | [`scripts/notes.py`](scripts/notes.py) (`DOMAINES`) |
-| Contrôles avant publication | 6 (en-tête, longueur, validation humaine, doublons, secrets, mots interdits) | [Architecture](#architecture) |
+| Contrôles avant publication | 6 (en-tête, longueur, validation humaine, doublons, secrets, mots interdits) | — |
 | Tests automatiques | 17 | [`tests/`](tests/) |
 | Workflows GitHub Actions | 2 (contrôle à chaque push, publication quotidienne) | [`.github/workflows/`](.github/workflows/) |
 
 Recompter : `python scripts/notes.py verifier` (notes) et `python -m pytest -q` (tests).
-
-## Architecture
-
-```mermaid
-flowchart LR
-  A["Brouillon"] --> B["Relecture humaine"]
-  B --> C["GitHub Actions<br/>19 h, Paris"]
-  C --> D["Contrôles<br/>qualité · secrets · doublons"]
-  D --> E["Note publiée<br/>journal · index"]
-```
 
 ## Nouveautés
 

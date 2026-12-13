@@ -20,7 +20,6 @@
 <p align="center">
   <a href="INDEX.md"><b>Read the notes</b></a>
   &nbsp;·&nbsp; <a href="#quick-start">Quick start</a>
-  &nbsp;·&nbsp; <a href="#architecture">How it works</a>
   &nbsp;·&nbsp; <a href="docs/automatisation.md">Automation</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a>
 </p>
@@ -45,19 +44,9 @@ Every engagement brings solutions that are forgotten six months later: a Qlik lo
 |---|---|---|
 | Published notes | 1 | [`notes/`](notes/) |
 | Rotated domains | 8 | [`scripts/notes.py`](scripts/notes.py) (`DOMAINES`) |
-| Pre-publication checks | 6 (header, length, human approval, duplicates, secrets, banned words) | [Architecture](#architecture) |
+| Pre-publication checks | 6 (header, length, human approval, duplicates, secrets, banned words) | — |
 | Automated tests | 17 | [`tests/`](tests/) |
 | GitHub Actions workflows | 2 (checks on every push, daily publishing) | [`.github/workflows/`](.github/workflows/) |
-
-## Architecture
-
-```mermaid
-flowchart LR
-  A["Draft"] --> B["Human review"]
-  B --> C["GitHub Actions<br/>7 pm, Paris"]
-  C --> D["Checks<br/>quality · secrets · duplicates"]
-  D --> E["Published note<br/>journal · index"]
-```
 
 ## Contributing, security, license
 
