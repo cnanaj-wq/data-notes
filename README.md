@@ -23,22 +23,6 @@
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Nouveautés</a>
 </p>
 
-## Pourquoi ce projet
-
-Chaque mission apporte des solutions qu'on oublie six mois plus tard : un motif de chargement Qlik, une mesure DAX, un piège Airflow. Ce journal les garde sous une forme courte et réutilisable. La publication est automatique, mais rien ne part sans relecture humaine ni sans contrôles : chaque commit correspond à une note réelle, documentée et vérifiable.
-
-## Ce qu'il y a dedans
-
-| Élément | Nombre | Où |
-|---|---|---|
-| Notes publiées | 1 | [`notes/`](notes/) |
-| Domaines alternés | 8 | [`scripts/notes.py`](scripts/notes.py) (`DOMAINES`) |
-| Contrôles avant publication | 6 (en-tête, longueur, validation humaine, doublons, secrets, mots interdits) | — |
-| Tests automatiques | 17 | [`tests/`](tests/) |
-| Workflows GitHub Actions | 2 (contrôle à chaque push, publication quotidienne) | [`.github/workflows/`](.github/workflows/) |
-
-Recompter : `python scripts/notes.py verifier` (notes) et `python -m pytest -q` (tests).
-
 ## Nouveautés
 
 - **2026-12-13 · v1.1.0** : publication par GitHub Actions à 19 h (Paris), file d'attente avec validation humaine, alternance des 8 domaines, contrôles anti-doublons et anti-secrets, journal annuel, pause et reprise.

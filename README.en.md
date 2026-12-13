@@ -23,20 +23,6 @@
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-## Why this project
-
-Every engagement brings solutions that are forgotten six months later: a Qlik load pattern, a DAX measure, an Airflow pitfall. This journal keeps them short and reusable. Publishing is automatic, but nothing goes out without human review and checks: every commit is a real, documented and verifiable note.
-
-## What's inside
-
-| Item | Count | Where |
-|---|---|---|
-| Published notes | 1 | [`notes/`](notes/) |
-| Rotated domains | 8 | [`scripts/notes.py`](scripts/notes.py) (`DOMAINES`) |
-| Pre-publication checks | 6 (header, length, human approval, duplicates, secrets, banned words) | — |
-| Automated tests | 17 | [`tests/`](tests/) |
-| GitHub Actions workflows | 2 (checks on every push, daily publishing) | [`.github/workflows/`](.github/workflows/) |
-
 ## Contributing, security, license
 
 [Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · Code under [MIT](LICENSE), notes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
