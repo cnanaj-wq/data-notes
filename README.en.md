@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/entete-sombre.svg" />
-    <img src="img/entete.svg" alt="Data &amp; AI Solutions Engineering: from business needs to working solutions" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="img/entete-en-sombre.svg" />
+    <img src="img/entete-en.svg" alt="Data &amp; AI Solutions Engineering: from business needs to working solutions" width="100%" />
   </picture>
 </p>
 

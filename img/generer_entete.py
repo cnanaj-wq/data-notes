@@ -85,6 +85,19 @@ THEMES = {
         "petit": "#6e7781",
     },
 }
+# Textes par langue ; pour l'anglais, quelques technos sont aussi traduites.
+LANGUES = {
+    "": {
+        "titre": "Du besoin métier à la solution technique.",
+        "sous_titre": "Conception, développement et déploiement de solutions Data &amp; IA intégrant sécurité, gouvernance et observabilité.",
+        "traduction": {},
+    },
+    "-en": {
+        "titre": "From business needs to working solutions.",
+        "sous_titre": "Design, development and deployment of Data &amp; AI solutions with built-in security, governance and observability.",
+        "traduction": {"Agents Hermes": "Hermes agents", "RGPD": "GDPR"},
+    },
+}
 X0, LARG_COL, COLS, T_DOM, T_TECH, INTERLIGNE = 100, 270, 4, 21, 16, 22
 
 
@@ -108,7 +121,7 @@ def esc(s: str) -> str:
     return s.replace("&", "&amp;")
 
 
-def svg(c: dict) -> str:
+def svg(c: dict, langue: dict) -> str:
     blocs, y_rang, hauteur_rang = [], 375, 0
     for i, (dom, techs) in enumerate(DOMAINES):
         col = i % COLS
@@ -116,7 +129,9 @@ def svg(c: dict) -> str:
             y_rang += hauteur_rang + 50
             hauteur_rang = 0
         x = X0 + col * LARG_COL
-        lignes = [ligne for groupe in techs for ligne in couper(groupe, LARG_COL - 22)]
+        tr = langue["traduction"]
+        groupes = [[tr.get(t, t) for t in g] for g in techs]
+        lignes = [ligne for groupe in groupes for ligne in couper(groupe, LARG_COL - 22)]
         blocs.append(
             f'<text x="{x}" y="{y_rang}" font-size="{T_DOM}" font-weight="600" fill="{c["titre"]}">{esc(dom)}</text>'
         )
@@ -131,8 +146,8 @@ def svg(c: dict) -> str:
   <rect x="40" y="40" width="1200" height="{h - 40}" rx="28" fill="{c["carte"]}"/>
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <text x="100" y="135" font-size="28" font-weight="600" fill="#2f81f7" letter-spacing="1.5">DATA &amp; AI SOLUTIONS ENGINEERING</text>
-    <text x="100" y="215" font-size="54" font-weight="700" fill="{c["titre"]}">Du besoin métier à la solution technique.</text>
-    <text x="100" y="278" font-size="21" font-style="italic" fill="{c["texte"]}">Conception, développement et déploiement de solutions Data &amp; IA intégrant sécurité, gouvernance et observabilité.</text>
+    <text x="100" y="215" font-size="54" font-weight="700" fill="{c["titre"]}">{langue["titre"]}</text>
+    <text x="100" y="278" font-size="21" font-style="italic" fill="{c["texte"]}">{langue["sous_titre"]}</text>
     <rect x="100" y="320" width="1080" height="2" fill="{c["trait"]}"/>
     {chr(10).join("    " + b for b in blocs).strip()}
   </g>
@@ -142,6 +157,8 @@ def svg(c: dict) -> str:
 
 if __name__ == "__main__":
     ici = Path(__file__).parent
-    for nom, couleurs in THEMES.items():
-        (ici / nom).write_text(svg(couleurs), encoding="utf-8", newline="\n")
-        print(f"{nom} généré")
+    for suffixe, langue in LANGUES.items():
+        for nom, couleurs in THEMES.items():
+            fichier = nom.replace("entete", f"entete{suffixe}", 1)
+            (ici / fichier).write_text(svg(couleurs, langue), encoding="utf-8", newline="\n")
+            print(f"{fichier} généré")

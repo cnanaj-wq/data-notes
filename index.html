@@ -2,5 +2,40 @@
 layout: default
 title: data-notes
 ---
-{% capture readme %}{% include_relative README.md %}{% endcapture %}
-{{ readme | markdownify | replace: 'href="README.md"', 'href="./"' | replace: '.md"', '.html"' | replace: '.md#', '.html#' }}
+{% capture fr %}{% include_relative README.md %}{% endcapture %}
+{% capture en %}{% include_relative README.en.md %}{% endcapture %}
+<div id="langue-fr" lang="fr">
+{{ fr | markdownify | replace: 'href="README.md"', 'href="#fr"' | replace: 'href="README.en.md"', 'href="#en"' | replace: '.md"', '.html"' | replace: '.md#', '.html#' }}
+</div>
+<div id="langue-en" lang="en" hidden>
+{{ en | markdownify | replace: 'href="README.md"', 'href="#fr"' | replace: 'href="README.en.md"', 'href="#en"' | replace: '.md"', '.html"' | replace: '.md#', '.html#' }}
+</div>
+<script>
+  // Bascule FR / EN sur la même page, sans rechargement ; le choix est retenu.
+  (function () {
+    var blocs = { fr: document.getElementById("langue-fr"), en: document.getElementById("langue-en") };
+    function afficher(langue) {
+      if (!blocs[langue]) return;
+      Object.keys(blocs).forEach(function (l) { blocs[l].hidden = l !== langue; });
+      document.documentElement.lang = langue;
+      try { localStorage.setItem("langue", langue); } catch (e) {}
+    }
+    document.addEventListener("click", function (e) {
+      var lien = e.target.closest("a[href^='#']");
+      if (!lien) return;
+      var cible = lien.getAttribute("href").slice(1);
+      e.preventDefault();
+      if (cible === "fr" || cible === "en") {
+        afficher(cible);
+        history.replaceState(null, "", cible === "en" ? "#en" : location.pathname);
+        window.scrollTo({ top: 0 });
+        return;
+      }
+      var actif = blocs.fr.hidden ? blocs.en : blocs.fr;
+      var titre = actif.querySelector("[id='" + decodeURIComponent(cible).replace(/'/g, "\\'") + "']");
+      if (titre) titre.scrollIntoView({ behavior: "smooth" });
+    });
+    var depart = location.hash === "#en" ? "en" : (localStorage.getItem("langue") || "fr");
+    afficher(depart);
+  })();
+</script>
