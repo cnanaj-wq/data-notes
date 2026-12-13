@@ -35,16 +35,6 @@ python scripts/notes.py nouvelle "Airflow: rerun one task without the whole DAG"
 git add file-attente ; git commit -m "draft: Airflow" ; git push
 ```
 
-## Pick your next step
-
-| You want to… | Go here |
-|---|---|
-| Read notes by domain or month | [INDEX.md](INDEX.md) |
-| Write and approve a note | [file-attente/](file-attente/) |
-| Understand the publishing pipeline | [Architecture](#architecture) |
-| Pause, resume, troubleshoot | [docs/automatisation.md](docs/automatisation.md) |
-| Browse the publication history | [journal/](journal/) |
-
 ## Why this project
 
 Every engagement brings solutions that are forgotten six months later: a Qlik load pattern, a DAX measure, an Airflow pitfall. This journal keeps them short and reusable. Publishing is automatic, but nothing goes out without human review and checks: every commit is a real, documented and verifiable note.

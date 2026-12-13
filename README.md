@@ -35,16 +35,6 @@ python scripts/notes.py nouvelle "Airflow : relancer une tâche sans tout le DAG
 git add file-attente ; git commit -m "brouillon : Airflow" ; git push
 ```
 
-## Choisis ta prochaine étape
-
-| Tu veux… | Va ici |
-|---|---|
-| Lire les notes par domaine ou par mois | [INDEX.md](INDEX.md) |
-| Écrire et faire valider une note | [file-attente/](file-attente/) |
-| Comprendre le dispositif de publication | [Architecture](#architecture) |
-| Mettre en pause, reprendre, diagnostiquer | [docs/automatisation.md](docs/automatisation.md) |
-| Consulter l'historique des publications | [journal/](journal/) |
-
 ## Pourquoi ce projet
 
 Chaque mission apporte des solutions qu'on oublie six mois plus tard : un motif de chargement Qlik, une mesure DAX, un piège Airflow. Ce journal les garde sous une forme courte et réutilisable. La publication est automatique, mais rien ne part sans relecture humaine ni sans contrôles : chaque commit correspond à une note réelle, documentée et vérifiable.
