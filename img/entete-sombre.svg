@@ -12,16 +12,16 @@
     <text x="370" y="375" font-size="21" font-weight="600" fill="#f0f6fc">Data Engineering</text>
     <text x="370" y="403" font-size="16" fill="#7d8590">Python · SQL · Apache Airflow</text>
     <text x="370" y="425" font-size="16" fill="#7d8590">PostgreSQL · BigQuery · Snowflake</text>
-    <text x="370" y="447" font-size="16" fill="#7d8590">ETL · Data Quality</text>
+    <text x="370" y="447" font-size="16" fill="#7d8590">ETL · Medallion</text>
     <text x="640" y="375" font-size="21" font-weight="600" fill="#f0f6fc">Software Engineering</text>
-    <text x="640" y="403" font-size="16" fill="#7d8590">FastAPI · React · Next.js</text>
-    <text x="640" y="425" font-size="16" fill="#7d8590">TypeScript · Tailwind · Pydantic</text>
-    <text x="640" y="447" font-size="16" fill="#7d8590">Pytest · Playwright</text>
-    <text x="910" y="375" font-size="21" font-weight="600" fill="#f0f6fc">Cloud</text>
+    <text x="640" y="403" font-size="16" fill="#7d8590">FastAPI · REST API · React</text>
+    <text x="640" y="425" font-size="16" fill="#7d8590">Next.js · TypeScript · Tailwind</text>
+    <text x="640" y="447" font-size="16" fill="#7d8590">Pydantic · Pytest · Playwright</text>
+    <text x="910" y="375" font-size="21" font-weight="600" fill="#f0f6fc">Cloud Engineering</text>
     <text x="910" y="403" font-size="16" fill="#7d8590">AWS · GCP · Kubernetes · Terraform</text>
     <text x="910" y="425" font-size="16" fill="#7d8590">Cloud Run · Cloud Shell · Cloud Build</text>
-    <text x="910" y="447" font-size="16" fill="#7d8590">Artifact Registry · Secret Manager</text>
-    <text x="910" y="469" font-size="16" fill="#7d8590">Cloudflare R2 · Vercel · Docker</text>
+    <text x="910" y="447" font-size="16" fill="#7d8590">Artifact Registry · Cloudflare R2</text>
+    <text x="910" y="469" font-size="16" fill="#7d8590">Vercel · Docker</text>
     <text x="100" y="519" font-size="21" font-weight="600" fill="#f0f6fc">GenAI</text>
     <text x="100" y="547" font-size="16" fill="#7d8590">OpenAI · Claude · Mistral · Ollama</text>
     <text x="100" y="569" font-size="16" fill="#7d8590">RAG · pgvector · Docling</text>
@@ -29,9 +29,13 @@
     <text x="370" y="547" font-size="16" fill="#7d8590">LangGraph · LangChain</text>
     <text x="370" y="569" font-size="16" fill="#7d8590">MCP · Agents Hermes</text>
     <text x="370" y="591" font-size="16" fill="#7d8590">Human-in-the-loop</text>
-    <text x="640" y="519" font-size="21" font-weight="600" fill="#f0f6fc">DataOps</text>
-    <text x="640" y="547" font-size="16" fill="#7d8590">GitHub Actions · Grafana</text>
-    <text x="640" y="569" font-size="16" fill="#7d8590">Prometheus · OpenTelemetry</text>
-    <text x="640" y="591" font-size="16" fill="#7d8590">FinOps</text>
+    <text x="640" y="519" font-size="21" font-weight="600" fill="#f0f6fc">DataOps &amp; Observability</text>
+    <text x="640" y="547" font-size="16" fill="#7d8590">CI/CD · GitHub Actions</text>
+    <text x="640" y="569" font-size="16" fill="#7d8590">Grafana · Prometheus</text>
+    <text x="640" y="591" font-size="16" fill="#7d8590">OpenTelemetry · FinOps</text>
+    <text x="910" y="519" font-size="21" font-weight="600" fill="#f0f6fc">Governance &amp; Security</text>
+    <text x="910" y="547" font-size="16" fill="#7d8590">Secret Manager · Data Quality</text>
+    <text x="910" y="569" font-size="16" fill="#7d8590">RBAC · ABAC · Audit trail</text>
+    <text x="910" y="591" font-size="16" fill="#7d8590">Gitleaks · pip-audit · RGPD</text>
   </g>
 </svg>

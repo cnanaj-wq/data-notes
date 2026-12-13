@@ -14,29 +14,40 @@ DOMAINES = [
         [
             ["Python", "SQL", "Apache Airflow"],
             ["PostgreSQL", "BigQuery", "Snowflake"],
-            ["ETL", "Data Quality"],
+            ["ETL", "Medallion"],
         ],
     ),
     (
         "Software Engineering",
         [
-            ["FastAPI", "React", "Next.js"],
-            ["TypeScript", "Tailwind", "Pydantic"],
-            ["Pytest", "Playwright"],
+            ["FastAPI", "REST API", "React"],
+            ["Next.js", "TypeScript", "Tailwind"],
+            ["Pydantic", "Pytest", "Playwright"],
         ],
     ),
     (
-        "Cloud",
+        "Cloud Engineering",
         [
             ["AWS", "GCP", "Kubernetes", "Terraform"],
             ["Cloud Run", "Cloud Shell", "Cloud Build"],
-            ["Artifact Registry", "Secret Manager"],
-            ["Cloudflare R2", "Vercel", "Docker"],
+            ["Artifact Registry", "Cloudflare R2"],
+            ["Vercel", "Docker"],
         ],
     ),
     ("GenAI", [["OpenAI", "Claude", "Mistral", "Ollama"], ["RAG", "pgvector", "Docling"]]),
     ("Agentic AI", [["LangGraph", "LangChain"], ["MCP", "Agents Hermes"], ["Human-in-the-loop"]]),
-    ("DataOps", [["GitHub Actions", "Grafana"], ["Prometheus", "OpenTelemetry"], ["FinOps"]]),
+    (
+        "DataOps & Observability",
+        [["CI/CD", "GitHub Actions"], ["Grafana", "Prometheus"], ["OpenTelemetry", "FinOps"]],
+    ),
+    (
+        "Governance & Security",
+        [
+            ["Secret Manager", "Data Quality"],
+            ["RBAC", "ABAC", "Audit trail"],
+            ["Gitleaks", "pip-audit", "RGPD"],
+        ],
+    ),
 ]
 THEMES = {
     "entete-sombre.svg": {
