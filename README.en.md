@@ -53,41 +53,10 @@ Every engagement brings solutions that are forgotten six months later: a Qlik lo
 
 ```mermaid
 flowchart LR
-  A[Draft<br/>file-attente/] -->|human review<br/>valide: oui| B[git push to main]
-  B --> C{GitHub Actions<br/>7 pm Paris}
-  C --> D[Tests + verifier<br/>+ Gitleaks]
-  D --> E{Approved and<br/>compliant note?}
-  E -->|no| F[No commit<br/>summary in Actions]
-  E -->|yes| G[1 commit: note + journal + index]
-  G --> H[notes/YYYY/MM/ · journal/YYYY.md · INDEX.md]
-```
-
-| Rule | How |
-|---|---|
-| Useful, documented content | `titre`, `date`, `domaine`, `tags` header; 80+ words of prose excluding code; no template `<…>` markers left |
-| Human approval | only a note marked `valide: oui` can be published |
-| Topic rotation | among approved notes, the domain published longest ago wins; never the same domain twice in a row if another is ready |
-| No duplicates, no empty commits | title or content already published: rejected; one note per day at most; empty queue: no commit |
-| No secrets or confidential data | patterns for keys, tokens, passwords, connection strings, e-mails, IBAN; banned words in [`controle/mots-interdits.txt`](controle/mots-interdits.txt); Gitleaks on the whole repository |
-| Logging | every run: summary in the Actions tab; every publication: a line in [`journal/YYYY.md`](journal/); every failure: red run and GitHub e-mail |
-
-**Pause and resume**: repository variable `PUBLICATION_ACTIVE` set to `false` to pause, `true` (or deleted) to resume. Commands in [docs/automatisation.md](docs/automatisation.md).
-
-**2026 → 2027 continuity**: notes are stored by year and month, the journal opens one file per year, the index covers all years. Nothing to change at year end.
-
-## Repository map
-
-```
-file-attente/        drafts awaiting review; only "valide: oui" ones are published
-notes/YYYY/MM/       published notes, one per file
-journal/YYYY.md      one line per publication, one file per year
-controle/            banned words (clients, confidential projects)
-scripts/notes.py     create, check, index, publish
-tests/               pytest tests
-img/                 README visuals and generer_entete.py (banner)
-docs/                pause, resume, troubleshooting
-.github/workflows/   controle.yml (every push) and publication.yml (7 pm Paris)
-INDEX.md             generated index, by domain and month
+  A["Draft"] --> B["Human review"]
+  B --> C["GitHub Actions<br/>7 pm, Paris"]
+  C --> D["Checks<br/>quality · secrets · duplicates"]
+  D --> E["Published note<br/>journal · index"]
 ```
 
 ## Contributing, security, license

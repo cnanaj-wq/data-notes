@@ -55,43 +55,10 @@ Recompter : `python scripts/notes.py verifier` (notes) et `python -m pytest -q` 
 
 ```mermaid
 flowchart LR
-  A[Brouillon<br/>file-attente/] -->|relecture humaine<br/>valide: oui| B[git push sur main]
-  B --> C{GitHub Actions<br/>19 h Paris}
-  C --> D[Tests + verifier<br/>+ Gitleaks]
-  D --> E{Note validée<br/>et conforme ?}
-  E -->|non| F[Aucun commit<br/>résumé dans Actions]
-  E -->|oui| G[1 commit : note + journal + index]
-  G --> H[notes/AAAA/MM/ · journal/AAAA.md · INDEX.md]
-```
-
-**Ce qui est contrôlé avant chaque publication**
-
-| Règle | Comment |
-|---|---|
-| Contenu utile et documenté | en-tête `titre`, `date`, `domaine`, `tags` ; au moins 80 mots de texte hors code ; plus aucun repère `<…>` du modèle |
-| Validation humaine | seule une note marquée `valide: oui` peut partir |
-| Alternance des sujets | parmi les notes validées, priorité au domaine publié il y a le plus longtemps ; jamais deux fois de suite le même si un autre est prêt |
-| Pas de doublon ni de commit vide | titre ou contenu déjà publié : note écartée ; une note par jour au plus ; file vide : aucun commit |
-| Pas de secret ni de donnée confidentielle | motifs de clés, jetons, mots de passe, chaînes de connexion, e-mails, IBAN ; liste de mots interdits dans [`controle/mots-interdits.txt`](controle/mots-interdits.txt) ; Gitleaks sur tout le dépôt |
-| Journalisation | chaque exécution : résumé dans l'onglet Actions ; chaque publication : ligne dans [`journal/AAAA.md`](journal/) ; chaque échec : exécution en rouge et e-mail de GitHub |
-
-**Pause et reprise** : variable de dépôt `PUBLICATION_ACTIVE` à `false` pour suspendre, à `true` (ou supprimée) pour reprendre. Détails et commandes : [docs/automatisation.md](docs/automatisation.md).
-
-**Continuité 2026 → 2027** : les notes sont rangées par année et par mois (`notes/2026/12/`, `notes/2027/01/`…), le journal ouvre un fichier par année (`journal/2027.md` est créé à la première publication de 2027), l'index couvre toutes les années. Rien à changer au passage d'année.
-
-## Plan du dépôt
-
-```
-file-attente/        brouillons à relire ; seuls ceux marqués « valide: oui » sont publiés
-notes/AAAA/MM/       notes publiées, une par fichier
-journal/AAAA.md      une ligne par publication, un fichier par année
-controle/            mots interdits (clients, projets confidentiels)
-scripts/notes.py     créer, vérifier, indexer, publier
-tests/               tests pytest du script
-img/                 visuels du README et generer_entete.py (bandeau)
-docs/                pause, reprise, diagnostic
-.github/workflows/   controle.yml (chaque push) et publication.yml (19 h Paris)
-INDEX.md             index généré, par domaine et par mois
+  A["Brouillon"] --> B["Relecture humaine"]
+  B --> C["GitHub Actions<br/>19 h, Paris"]
+  C --> D["Contrôles<br/>qualité · secrets · doublons"]
+  D --> E["Note publiée<br/>journal · index"]
 ```
 
 ## Nouveautés
