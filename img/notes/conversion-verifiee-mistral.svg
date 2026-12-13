@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 958 226" width="958" height="226" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="958" height="226" rx="10" fill="#ffffff"/>
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#57606a"/></marker></defs>
+<polyline points="170,67 212,67" fill="none" stroke="#57606a" stroke-width="1.4" marker-end="url(#f)"/>
+<polyline points="362,67 404,67" fill="none" stroke="#57606a" stroke-width="1.4" marker-end="url(#f)"/>
+<polyline points="554,67 596,67" fill="none" stroke="#57606a" stroke-width="1.4" marker-end="url(#f)"/>
+<polyline points="746,67 788,67" fill="none" stroke="#57606a" stroke-width="1.4" marker-end="url(#f)"/>
+<text x="767" y="61" font-size="11" fill="#57606a" text-anchor="middle">égal</text>
+<polyline points="671,36 671,22 287,22 287,36" fill="none" stroke="#57606a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f)"/>
+<text x="479" y="18" font-size="11" fill="#57606a" text-anchor="middle">constat de Qlik</text>
+<polyline points="671,98 671,121 671,121 671,144" fill="none" stroke="#57606a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f)"/>
+<text x="671" y="117" font-size="11" fill="#57606a" text-anchor="middle">toujours KO</text>
+<rect x="20" y="36" width="150" height="62" rx="8" fill="#f6f8fa" stroke="#2f81f7" stroke-width="1.4"/>
+<text x="95.0" y="63" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Expression Spotfire</text>
+<text x="95.0" y="80" font-size="11" fill="#57606a" text-anchor="middle">+ modèle Qlik</text>
+<rect x="212" y="36" width="150" height="62" rx="8" fill="#f6f8fa" stroke="#2f81f7" stroke-width="1.4"/>
+<text x="287.0" y="63" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Mistral</text>
+<text x="287.0" y="80" font-size="11" fill="#57606a" text-anchor="middle">convertir.py</text>
+<rect x="404" y="36" width="150" height="62" rx="8" fill="#f6f8fa" stroke="#2f81f7" stroke-width="1.4"/>
+<text x="479.0" y="63" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Qlik Sense</text>
+<text x="479.0" y="80" font-size="11" fill="#57606a" text-anchor="middle">exécute l&#x27;expression</text>
+<rect x="596" y="36" width="150" height="62" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.4"/>
+<text x="671.0" y="63" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Comparaison</text>
+<text x="671.0" y="80" font-size="11" fill="#57606a" text-anchor="middle">valeur attendue</text>
+<rect x="788" y="36" width="150" height="62" rx="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.4"/>
+<text x="863.0" y="72" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Conforme</text>
+<rect x="596" y="144" width="150" height="62" rx="8" fill="#ffebe9" stroke="#cf222e" stroke-width="1.4"/>
+<text x="671.0" y="171" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Après 2 corrections</text>
+<text x="671.0" y="188" font-size="11" fill="#57606a" text-anchor="middle">réécriture manuelle</text>
+</svg>

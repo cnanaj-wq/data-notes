@@ -4,6 +4,13 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [S
 
 ## [Non publié]
 
+### Ajouté
+- Format des notes en sept sections, en français et en anglais (`<nom>.md` et `<nom>.en.md`), publiées ensemble.
+- Contrôle de longueur : 400 à 600 mots par langue, code exclu.
+- Champs `statut` (terminé ou en cours), `medium` (candidate à un article Medium) et `depot`.
+- Schémas d'architecture Draw.io et SVG générés par `scripts/schemas.py`.
+- Vitrine : calendrier des contributions relevé deux fois par jour sur la page publique de GitHub.
+
 ## [1.1.0] - 2026-12-13
 
 ### Ajouté

@@ -109,7 +109,7 @@
         </nav>
       </div>
     </header>
-    {% if page.titre %}<p class="retour"><a href="{{ '/' | relative_url }}">← <span lang="fr">Accueil</span><span lang="en">Home</span></a></p><h1>{{ page.titre }}</h1><div class="note-corps">{{ content }}</div>{% else %}{{ content }}{% endif %}
+    {% if page.titre %}<p class="retour"><a href="{{ '/' | relative_url }}">← <span lang="fr">Accueil</span><span lang="en">Home</span></a>{% if page.langue == "en" %} · <a href="{{ page.url | replace: '.en.html', '.html' | relative_url }}">Version française</a>{% elsif page.statut %} · <a href="{{ page.url | replace: '.html', '.en.html' | relative_url }}">English version</a>{% endif %}</p>{% if page.statut %}<p class="retour">{% if page.statut == "en cours" %}<span lang="fr">Projet en cours</span><span lang="en">Ongoing project</span>{% else %}<span lang="fr">Réalisation terminée</span><span lang="en">Completed project</span>{% endif %}{% if page.depot %} · <a href="{{ page.depot }}">GitHub</a>{% endif %}</p>{% endif %}<h1>{{ page.titre }}</h1><div class="note-corps">{{ content }}</div>{% else %}{{ content }}{% endif %}
     <p class="pied"><span lang="fr">Cédric NANA · Consultant indépendant BI, Data &amp; IA</span><span lang="en">Cédric NANA · Independent BI, Data &amp; AI Consultant</span></p>
   </main>
   <script>

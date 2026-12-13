@@ -51,6 +51,42 @@ def ecrire(
     return chemin
 
 
+def corps_v2(langue: str, mots: int = 450, extra: str = "") -> str:
+    sections = notes.SECTIONS[langue]
+    par_section = (mots - sum(len(t.split()) + 1 for t in sections)) // len(sections)
+    texte = "".join(
+        f"## {i}. {t}\n\n{' '.join(['mot'] * par_section)}\n\n" for i, t in enumerate(sections, 1)
+    )
+    return texte + extra
+
+
+def ecrire_v2(
+    dossier: Path,
+    nom: str,
+    *,
+    titre="Note",
+    domaine="GenAI",
+    valide="non",
+    extra="",
+    anglais=True,
+    mots=450,
+) -> Path:
+    dossier.mkdir(parents=True, exist_ok=True)
+    chemin = dossier / nom
+    chemin.write_text(
+        f"---\ntitre: {titre}\ndate: 2026-12-01\ndomaine: {domaine}\ntags: [test]\n"
+        f"statut: terminé\nmedium: oui\ndepot: https://github.com/cnanaj-wq/data-notes\n"
+        f"valide: {valide}\n---\n\n{corps_v2('fr', mots, extra)}",
+        encoding="utf-8",
+    )
+    if anglais:
+        chemin.with_name(nom[:-3] + ".en.md").write_text(
+            f"---\ntitre: {titre} EN\nlangue: en\n---\n\n{corps_v2('en', mots, extra)}",
+            encoding="utf-8",
+        )
+    return chemin
+
+
 def test_slugifier():
     assert notes.slugifier("Qlik : chargement incrémental !") == "qlik-chargement-incremental"
 
@@ -73,7 +109,8 @@ def test_code_non_compte(depot):
 
 def test_brouillon_cree_non_valide_et_refuse(depot):
     chemin = notes.creer("Ma note", "GenAI", ["rag"])
-    note = notes.lire_note(chemin)
+    note = notes.lire_note(chemin, strict=True)
+    assert chemin.with_name("ma-note.en.md").exists()
     assert not note.valide
     assert any("repères" in e for e in note.erreurs)
 
@@ -133,15 +170,24 @@ def test_alternance_des_domaines(depot):
 
 
 def test_publication_complete(depot):
-    ecrire(
-        depot / "file-attente", "brouillon.md", titre="À relire", valide="non", corps=CORPS + " a"
+    ecrire_v2(depot / "file-attente", "brouillon.md", titre="À relire", extra="a")
+    ecrire_v2(
+        depot / "file-attente",
+        "prete.md",
+        titre="Prête",
+        valide="oui",
+        extra="![Schéma](../img/notes/prete.svg)",
     )
-    ecrire(depot / "file-attente", "prete.md", titre="Prête", valide="oui", corps=CORPS + " b")
     assert notes.publier(pousser=False, essai=False) == 0
     jour = notes.maintenant().date()
-    publiee = depot / "notes" / f"{jour:%Y}" / f"{jour:%m}" / f"{jour.isoformat()}-prete.md"
-    assert publiee.exists() and "valide:" not in publiee.read_text(encoding="utf-8")
+    dossier = depot / "notes" / f"{jour:%Y}" / f"{jour:%m}"
+    publiee = dossier / f"{jour.isoformat()}-prete.md"
+    texte = publiee.read_text(encoding="utf-8")
+    assert publiee.exists() and "valide:" not in texte
+    assert "](../../../img/notes/prete.svg)" in texte  # chemin du schéma recalé
+    assert (dossier / f"{jour.isoformat()}-prete.en.md").exists()  # version anglaise publiée avec
     assert not (depot / "file-attente" / "prete.md").exists()
+    assert not (depot / "file-attente" / "prete.en.md").exists()
     assert (depot / "file-attente" / "brouillon.md").exists()
     assert "Prête" in (depot / "journal" / f"{jour:%Y}.md").read_text(encoding="utf-8")
     log = subprocess.run(
@@ -149,7 +195,7 @@ def test_publication_complete(depot):
     )
     assert log.stdout.count("\n") == 1
     # Deuxième passage le même jour : aucun nouveau commit.
-    ecrire(depot / "file-attente", "autre.md", titre="Autre", valide="oui", corps=CORPS + " c")
+    ecrire_v2(depot / "file-attente", "autre.md", titre="Autre", valide="oui", extra="c")
     notes.publier(pousser=False, essai=False)
     log = subprocess.run(
         ["git", "-C", str(depot), "log", "--oneline"], check=False, capture_output=True, text=True
@@ -158,12 +204,35 @@ def test_publication_complete(depot):
 
 
 def test_rien_a_publier_sans_validation(depot):
-    ecrire(depot / "file-attente", "b.md", valide="non")
+    ecrire_v2(depot / "file-attente", "b.md", valide="non")
     assert notes.publier(pousser=False, essai=False) == 0
     log = subprocess.run(
         ["git", "-C", str(depot), "log"], check=False, capture_output=True, text=True
     )
     assert log.returncode != 0  # aucun commit
+
+
+def test_format_sept_sections_conforme(depot):
+    note = notes.lire_note(ecrire_v2(depot / "file-attente", "v2.md"), strict=True)
+    assert note.erreurs == []
+
+
+def test_format_sept_sections_refuse(depot):
+    attente = depot / "file-attente"
+    courte = notes.lire_note(ecrire_v2(attente, "courte.md", mots=200), strict=True)
+    sans_en = notes.lire_note(ecrire_v2(attente, "sans-en.md", anglais=False), strict=True)
+    ancien = notes.lire_note(ecrire(attente, "ancien.md"), strict=True)
+    assert any("entre 400 et 600" in e for e in courte.erreurs)
+    assert any("version anglaise absente" in e for e in sans_en.erreurs)
+    assert any("section" in e for e in ancien.erreurs) and any(
+        "statut" in e for e in ancien.erreurs
+    )
+
+
+def test_publication_refuse_une_note_hors_format(depot):
+    ecrire_v2(depot / "file-attente", "longue.md", valide="oui", mots=700)
+    assert notes.publier(pousser=False, essai=False) == 0
+    assert (depot / "file-attente" / "longue.md").exists()
 
 
 def test_index_par_domaine(depot):

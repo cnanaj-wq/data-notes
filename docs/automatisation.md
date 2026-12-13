@@ -10,7 +10,7 @@ Chaque jour à **19 h, heure de Paris**. GitHub planifie en UTC : le workflow es
 
 1. Lance les tests, `notes.py verifier` et Gitleaks. Un échec arrête tout, sans commit.
 2. Si une note est déjà publiée aujourd'hui : s'arrête.
-3. Parmi les brouillons de `file-attente/` marqués `valide: oui`, écarte ceux qui échouent à un contrôle (en-tête, longueur, repères du modèle, doublon, secret, mot interdit).
+3. Parmi les brouillons de `file-attente/` marqués `valide: oui`, écarte ceux qui échouent à un contrôle (en-tête, sept sections, 400 à 600 mots par langue, version anglaise, repères du modèle, doublon, secret, mot interdit).
 4. Choisit la note dont le domaine attend depuis le plus longtemps, sans répéter le domaine de la veille si un autre est prêt.
 5. La déplace dans `notes/AAAA/MM/`, ajoute une ligne à `journal/AAAA.md`, régénère `INDEX.md` et fait **un seul commit**, au nom de l'auteur des notes, puis l'envoie.
 

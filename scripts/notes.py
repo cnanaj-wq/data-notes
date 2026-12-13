@@ -7,7 +7,8 @@ Usage :
     python scripts/notes.py publier [--push] [--dry-run]
 
 Circuit d'une note :
-    file-attente/  brouillon rédigé, « valide: non »
+    file-attente/  brouillon rédigé, « valide: non », version française <nom>.md
+                   et version anglaise <nom>.en.md
     → relecture humaine, passage à « valide: oui »
     → publication automatique (une note par jour au plus, domaine alterné)
     → notes/AAAA/MM/, journal/AAAA.md et INDEX.md mis à jour dans le même commit.
@@ -37,7 +38,30 @@ DOSSIER_JOURNAL = RACINE / "journal"
 FICHIER_INDEX = RACINE / "INDEX.md"
 FICHIER_MOTS_INTERDITS = RACINE / "controle" / "mots-interdits.txt"
 FUSEAU = ZoneInfo("Europe/Paris")
-MIN_MOTS = 80
+MIN_MOTS = 80  # notes publiées avant le format en sept sections
+MOTS_MIN, MOTS_MAX = 400, 600  # format en sept sections, par langue, code exclu
+STATUTS = ("terminé", "en cours")
+DEPOT_GITHUB = "https://github.com/cnanaj-wq/"
+SECTIONS = {
+    "fr": (
+        "Problématique",
+        "Contexte",
+        "Solution technique",
+        "Architecture ou implémentation",
+        "Résultats obtenus ou attendus",
+        "Limites et enseignements",
+        "Références et dépôt GitHub",
+    ),
+    "en": (
+        "Problem",
+        "Context",
+        "Technical solution",
+        "Architecture or implementation",
+        "Results achieved or expected",
+        "Limits and lessons learned",
+        "References and GitHub repository",
+    ),
+}
 DOMAINES = (
     "Business Intelligence",
     "Data Engineering",
@@ -49,7 +73,7 @@ DOMAINES = (
     "Governance & Security",
 )
 CHAMPS_OBLIGATOIRES = ("titre", "date", "domaine", "tags")
-REPERES_MODELE = r"<(Le problème|L'idée clé|code, requête|point 1)"
+REPERES_MODELE = r"<(Le problème|L'idée clé|code, requête|point 1|À rédiger|To write)"
 
 # Motifs de secrets et de données personnelles refusés dans une note.
 MOTIFS_SECRETS = {
@@ -97,6 +121,18 @@ class Note:
         return self.champs.get("valide", "").lower() in {"oui", "yes", "true"}
 
     @property
+    def langue(self) -> str:
+        return "en" if self.chemin.name.endswith(".en.md") else "fr"
+
+    @property
+    def anglaise(self) -> Path:
+        return self.chemin.with_name(self.chemin.name[: -len(".md")] + ".en.md")
+
+    @property
+    def medium(self) -> bool:
+        return self.champs.get("medium", "").lower() == "oui"
+
+    @property
     def relatif(self) -> str:
         return self.chemin.relative_to(RACINE).as_posix()
 
@@ -116,7 +152,22 @@ def slugifier(texte: str) -> str:
     return texte[:60] or "note"
 
 
-def lire_note(chemin: Path) -> Note:
+def compter_mots(corps: str) -> int:
+    prose = re.sub(r"```.*?```", " ", corps, flags=re.DOTALL)
+    return len(re.findall(r"\w+", re.sub(r"<[^>]+>", " ", prose)))
+
+
+def controler_format(note: Note, langue: str) -> None:
+    """Sept sections numérotées et 400 à 600 mots (format des notes depuis décembre 2026)."""
+    for i, titre in enumerate(SECTIONS[langue], 1):
+        if not re.search(rf"(?m)^## {i}\. {re.escape(titre)}\s*$", note.corps):
+            note.erreurs.append(f"section « ## {i}. {titre} » absente")
+    if not MOTS_MIN <= note.mots <= MOTS_MAX:
+        note.erreurs.append(f"{note.mots} mots, attendu entre {MOTS_MIN} et {MOTS_MAX}")
+
+
+def lire_note(chemin: Path, strict: bool = False) -> Note:
+    """Lit une note. strict : format en sept sections exigé (toute note de la file d'attente)."""
     note = Note(chemin=chemin)
     contenu = chemin.read_text(encoding="utf-8").replace("\r\n", "\n")
     bloc = re.match(r"^---\n(.*?)\n---\n(.*)$", contenu, re.DOTALL)
@@ -128,6 +179,14 @@ def lire_note(chemin: Path) -> Note:
         if ":" in ligne:
             cle, valeur = ligne.split(":", 1)
             note.champs[cle.strip()] = valeur.strip()
+    note.mots = compter_mots(note.corps)
+    if re.search(REPERES_MODELE, note.corps):
+        note.erreurs.append("le modèle contient encore des repères <…> à remplacer")
+    if note.langue == "en":
+        if not note.champs.get("titre"):
+            note.erreurs.append("champ « titre » vide ou absent")
+        controler_format(note, "en")
+        return note
     for champ in CHAMPS_OBLIGATOIRES:
         if not note.champs.get(champ):
             note.erreurs.append(f"champ « {champ} » vide ou absent")
@@ -138,12 +197,21 @@ def lire_note(chemin: Path) -> Note:
             dt.date.fromisoformat(note.date)
         except ValueError:
             note.erreurs.append(f"date invalide « {note.date} » (attendu AAAA-MM-JJ)")
-    prose = re.sub(r"```.*?```", " ", note.corps, flags=re.DOTALL)
-    note.mots = len(re.findall(r"\w+", re.sub(r"<[^>]+>", " ", prose)))
-    if note.mots < MIN_MOTS:
-        note.erreurs.append(f"{note.mots} mots, minimum {MIN_MOTS} : note trop courte")
-    if re.search(REPERES_MODELE, note.corps):
-        note.erreurs.append("le modèle contient encore des repères <…> à remplacer")
+    if not (strict or "statut" in note.champs):
+        if note.mots < MIN_MOTS:
+            note.erreurs.append(f"{note.mots} mots, minimum {MIN_MOTS} : note trop courte")
+        return note
+    if note.champs.get("statut") not in STATUTS:
+        note.erreurs.append(f"statut attendu : {' ou '.join(STATUTS)}")
+    if note.champs.get("medium") not in {"oui", "non"}:
+        note.erreurs.append("champ « medium » attendu : oui ou non")
+    if not note.champs.get("depot", "").startswith(DEPOT_GITHUB):
+        note.erreurs.append(f"champ « depot » attendu : lien {DEPOT_GITHUB}…")
+    controler_format(note, "fr")
+    if not note.anglaise.exists():
+        note.erreurs.append(f"version anglaise absente ({note.anglaise.name})")
+    else:
+        note.erreurs += [f"EN : {e}" for e in lire_note(note.anglaise).erreurs]
     return note
 
 
@@ -156,6 +224,8 @@ def mots_interdits() -> list[str]:
 
 def controler_confidentialite(note: Note) -> list[str]:
     texte = note.chemin.read_text(encoding="utf-8")
+    if note.langue == "fr" and note.anglaise.exists():
+        texte += "\n" + note.anglaise.read_text(encoding="utf-8")
     alertes = [
         f"{nom} détecté(e)" for nom, motif in MOTIFS_SECRETS.items() if re.search(motif, texte)
     ]
@@ -168,13 +238,19 @@ def controler_confidentialite(note: Note) -> list[str]:
 
 
 def notes_publiees() -> list[Note]:
-    return [lire_note(p) for p in sorted(DOSSIER_NOTES.rglob("*.md"))]
+    return [
+        lire_note(p) for p in sorted(DOSSIER_NOTES.rglob("*.md")) if not p.name.endswith(".en.md")
+    ]
 
 
 def notes_en_attente() -> list[Note]:
     if not DOSSIER_ATTENTE.exists():
         return []
-    return [lire_note(p) for p in sorted(DOSSIER_ATTENTE.glob("*.md")) if p.name != "README.md"]
+    return [
+        lire_note(p, strict=True)
+        for p in sorted(DOSSIER_ATTENTE.glob("*.md"))
+        if p.name != "README.md" and not p.name.endswith(".en.md")
+    ]
 
 
 def doublons(note: Note, publiees: list[Note]) -> list[str]:
@@ -200,21 +276,26 @@ def choisir(candidates: list[Note], publiees: list[Note]) -> Note | None:
 
 
 def creer(titre: str, domaine: str, tags: list[str]) -> Path:
+    """Crée le brouillon français et son pendant anglais, à rédiger puis à valider."""
     if domaine not in DOMAINES:
         raise ValueError(f"domaine inconnu : {domaine}. Choix : {', '.join(DOMAINES)}")
     DOSSIER_ATTENTE.mkdir(exist_ok=True)
     chemin = DOSSIER_ATTENTE / f"{slugifier(titre)}.md"
     if chemin.exists():
         raise FileExistsError(f"{chemin.relative_to(RACINE).as_posix()} existe déjà")
+    sections = {
+        langue: "".join(f"## {i}. {t}\n\n<{repere}>\n\n" for i, t in enumerate(noms, 1))
+        for (langue, noms), repere in zip(SECTIONS.items(), ("À rédiger", "To write"), strict=True)
+    }
     chemin.write_text(
         f"---\ntitre: {titre}\ndate: {maintenant().date().isoformat()}\ndomaine: {domaine}\n"
-        f"tags: [{', '.join(tags)}]\nvalide: non\n---\n\n"
-        "## Contexte\n\n<Le problème rencontré, dans quel projet.>\n\n"
-        "## Ce que j'ai appris\n\n<L'idée clé, en quelques phrases.>\n\n"
-        "## Exemple\n\n```\n<code, requête ou script>\n```\n\n"
-        "## À retenir\n\n- <point 1>\n",
+        f"tags: [{', '.join(tags)}]\nstatut: en cours\nmedium: non\ndepot: {DEPOT_GITHUB}\n"
+        f"valide: non\n---\n\n{sections['fr']}",
         encoding="utf-8",
         newline="\n",
+    )
+    Note(chemin).anglaise.write_text(
+        f"---\ntitre: {titre}\nlangue: en\n---\n\n{sections['en']}", encoding="utf-8", newline="\n"
     )
     return chemin
 
@@ -243,7 +324,12 @@ def generer_index(publiees: list[Note]) -> str:
         if mois != mois_courant:
             lignes += ([""] if mois_courant else []) + [f"### {mois}", ""]
             mois_courant = mois
-        lignes.append(f"- {n.date} · [{n.titre}]({n.relatif}) · {n.domaine} · {', '.join(n.tags)}")
+        anglais = (
+            f" · [EN]({n.anglaise.relative_to(RACINE).as_posix()})" if n.anglaise.exists() else ""
+        )
+        lignes.append(
+            f"- {n.date} · [{n.titre}]({n.relatif}){anglais} · {n.domaine} · {', '.join(n.tags)}"
+        )
     return "\n".join(lignes) + "\n"
 
 
@@ -305,16 +391,25 @@ def publier(pousser: bool, essai: bool) -> int:
         return 0
 
     dossier = DOSSIER_NOTES / f"{jour:%Y}" / f"{jour:%m}"
-    destination = dossier / f"{jour.isoformat()}-{note.chemin.name}"
     dossier.mkdir(parents=True, exist_ok=True)
-    contenu = note.chemin.read_text(encoding="utf-8").replace("\r\n", "\n")
-    contenu = re.sub(r"(?m)^date: .*$", f"date: {jour.isoformat()}", contenu, count=1)
-    contenu = re.sub(r"(?m)^valide: .*\n", "", contenu, count=1)
-    destination.write_text(contenu, encoding="utf-8", newline="\n")
-    if git("ls-files", "--", note.relatif).strip():
-        git("rm", "-q", "--", note.relatif)
-    else:
-        note.chemin.unlink()
+    fichiers = [note.chemin] + ([note.anglaise] if note.anglaise.exists() else [])
+    ajoutes = []
+    for source in fichiers:
+        cible = dossier / f"{jour.isoformat()}-{source.name}"
+        contenu = source.read_text(encoding="utf-8").replace("\r\n", "\n")
+        contenu = re.sub(r"(?m)^date: .*$", f"date: {jour.isoformat()}", contenu, count=1)
+        contenu = re.sub(r"(?m)^valide: .*\n", "", contenu, count=1)
+        contenu = contenu.replace(
+            "](../img/", "](../../../img/"
+        )  # schémas : chemin depuis notes/AAAA/MM/
+        cible.write_text(contenu, encoding="utf-8", newline="\n")
+        relatif = source.relative_to(RACINE).as_posix()
+        if git("ls-files", "--", relatif).strip():
+            git("rm", "-q", "--", relatif)
+        else:
+            source.unlink()
+        ajoutes.append(cible.relative_to(RACINE).as_posix())
+    destination = dossier / f"{jour.isoformat()}-{note.chemin.name}"
     publiee = lire_note(destination)
     journal = journaliser(
         f"| {jour.isoformat()} | [{publiee.titre}](../{publiee.relatif}) | {publiee.domaine} | "
@@ -322,7 +417,7 @@ def publier(pousser: bool, essai: bool) -> int:
         jour,
     )
     FICHIER_INDEX.write_text(generer_index(notes_publiees()), encoding="utf-8", newline="\n")
-    git("add", "--", publiee.relatif, journal.relative_to(RACINE).as_posix(), "INDEX.md")
+    git("add", "--", *ajoutes, journal.relative_to(RACINE).as_posix(), "INDEX.md")
     git("commit", "-q", "-m", f"note({slugifier(publiee.domaine)}): {publiee.titre}")
     print(f"Commit : {publiee.relatif}")
     if pousser:
@@ -347,7 +442,10 @@ def verifier() -> int:
             alertes += 1
             print(f"KO {n.relatif} : {'; '.join(secrets)}")
         etat = "validée" if n.valide else "à relire"
-        print(f"File d'attente · {n.relatif} · {etat} · {'; '.join(n.erreurs) or 'conforme'}")
+        infos = f"{n.champs.get('statut', '?')} · {n.mots} mots · Medium : {n.champs.get('medium', '?')}"
+        print(
+            f"File d'attente · {n.relatif} · {etat} · {infos} · {'; '.join(n.erreurs) or 'conforme'}"
+        )
     print(f"{len(publiees)} notes publiées, {len(attente)} en attente, {alertes} alerte(s).")
     return 1 if alertes else 0
 

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 958 226" width="958" height="226" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="958" height="226" rx="10" fill="#ffffff"/>
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#57606a"/></marker></defs>
+<polyline points="170,67 212,67" fill="none" stroke="#57606a" stroke-width="1.4" marker-end="url(#f)"/>
+<polyline points="362,67 404,67" fill="none" stroke="#57606a" stroke-width="1.4" marker-end="url(#f)"/>
+<polyline points="554,67 596,67" fill="none" stroke="#57606a" stroke-width="1.4" marker-end="url(#f)"/>
+<polyline points="746,67 788,67" fill="none" stroke="#57606a" stroke-width="1.4" marker-end="url(#f)"/>
+<polyline points="287,144 287,121 479,121 479,98" fill="none" stroke="#57606a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f)"/>
+<text x="383" y="117" font-size="11" fill="#57606a" text-anchor="middle">image</text>
+<polyline points="671,144 671,121 479,121 479,98" fill="none" stroke="#57606a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f)"/>
+<text x="575" y="117" font-size="11" fill="#57606a" text-anchor="middle">secrets</text>
+<rect x="20" y="36" width="150" height="62" rx="8" fill="#f6f8fa" stroke="#2f81f7" stroke-width="1.4"/>
+<text x="95.0" y="63" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Documents</text>
+<text x="95.0" y="80" font-size="11" fill="#57606a" text-anchor="middle">PDF</text>
+<rect x="212" y="36" width="150" height="62" rx="8" fill="#f6f8fa" stroke="#2f81f7" stroke-width="1.4"/>
+<text x="287.0" y="63" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Cloudflare R2</text>
+<text x="287.0" y="80" font-size="11" fill="#57606a" text-anchor="middle">raw/</text>
+<rect x="404" y="36" width="150" height="62" rx="8" fill="#f6f8fa" stroke="#2f81f7" stroke-width="1.4"/>
+<text x="479.0" y="63" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Cloud Run Job</text>
+<text x="479.0" y="80" font-size="11" fill="#57606a" text-anchor="middle">Docling worker</text>
+<rect x="596" y="36" width="150" height="62" rx="8" fill="#f6f8fa" stroke="#2f81f7" stroke-width="1.4"/>
+<text x="671.0" y="63" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Cloudflare R2</text>
+<text x="671.0" y="80" font-size="11" fill="#57606a" text-anchor="middle">processed/</text>
+<rect x="788" y="36" width="150" height="62" rx="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.4"/>
+<text x="863.0" y="63" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">PostgreSQL</text>
+<text x="863.0" y="80" font-size="11" fill="#57606a" text-anchor="middle">+ pgvector</text>
+<rect x="212" y="144" width="150" height="62" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.4"/>
+<text x="287.0" y="171" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Artifact Registry</text>
+<text x="287.0" y="188" font-size="11" fill="#57606a" text-anchor="middle">image by digest</text>
+<rect x="596" y="144" width="150" height="62" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.4"/>
+<text x="671.0" y="171" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Secret Manager</text>
+<text x="671.0" y="188" font-size="11" fill="#57606a" text-anchor="middle">R2 keys</text>
+</svg>

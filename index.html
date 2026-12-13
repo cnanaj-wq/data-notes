@@ -1,7 +1,7 @@
 ---
 layout: vitrine
 ---
-{% assign notes = site.pages | where_exp: "p", "p.path contains 'notes/20'" | sort: "date" | reverse %}
+{% assign notes = site.pages | where_exp: "p", "p.path contains 'notes/20'" | where_exp: "p", "p.langue != 'en'" | sort: "date" | reverse %}
 <p class="accroche-label">Data &amp; AI Solutions Engineering</p>
 <h1><span lang="fr">Du besoin métier à la solution technique.</span><span lang="en">From business needs to working solutions.</span></h1>
 <p class="accroche"><span lang="fr">Conception, développement et déploiement de solutions Data &amp; IA intégrant sécurité, gouvernance et observabilité.</span><span lang="en">Design, development and deployment of Data &amp; AI solutions with built-in security, governance and observability.</span></p>
@@ -76,7 +76,8 @@ layout: vitrine
   </summary>
   <ul class="liste">
     {% for n in notes limit: 5 %}
-    <li><a href="{{ n.url | relative_url }}">{{ n.titre }}</a> <span>· {{ n.domaine }}</span></li>
+    {% assign chemin_en = n.path | replace: ".md", ".en.md" %}{% assign n_en = site.pages | where: "path", chemin_en | first %}
+    <li>{% if n_en %}<a lang="fr" href="{{ n.url | relative_url }}">{{ n.titre }}</a><a lang="en" href="{{ n_en.url | relative_url }}">{{ n_en.titre }}</a>{% else %}<a href="{{ n.url | relative_url }}">{{ n.titre }}</a>{% endif %} <span>· {{ n.domaine }}</span></li>
     {% endfor %}
     {% if site.medium_url and site.medium_url != "" %}
     <li><a href="{{ site.medium_url }}" target="_blank" rel="noopener"><span lang="fr">Articles sur Medium</span><span lang="en">Articles on Medium</span></a></li>
