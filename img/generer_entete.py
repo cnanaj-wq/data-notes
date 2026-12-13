@@ -12,8 +12,9 @@ DOMAINES = [
     (
         "Data Engineering",
         [
-            ["Python", "SQL", "Apache Airflow"],
-            ["PostgreSQL", "BigQuery", "Snowflake"],
+            ["Python", "SQL", "Spark"],
+            ["Apache Airflow", "PostgreSQL"],
+            ["BigQuery", "Snowflake"],
             ["ETL", "Medallion"],
         ],
     ),

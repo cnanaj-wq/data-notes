@@ -10,9 +10,10 @@
     <text x="100" y="403" font-size="16" fill="#7d8590">QlikView · Qlik Sense · Qlik Cloud</text>
     <text x="100" y="425" font-size="16" fill="#7d8590">Power BI · Spotfire · IronPython</text>
     <text x="370" y="375" font-size="21" font-weight="600" fill="#f0f6fc">Data Engineering</text>
-    <text x="370" y="403" font-size="16" fill="#7d8590">Python · SQL · Apache Airflow</text>
-    <text x="370" y="425" font-size="16" fill="#7d8590">PostgreSQL · BigQuery · Snowflake</text>
-    <text x="370" y="447" font-size="16" fill="#7d8590">ETL · Medallion</text>
+    <text x="370" y="403" font-size="16" fill="#7d8590">Python · SQL · Spark</text>
+    <text x="370" y="425" font-size="16" fill="#7d8590">Apache Airflow · PostgreSQL</text>
+    <text x="370" y="447" font-size="16" fill="#7d8590">BigQuery · Snowflake</text>
+    <text x="370" y="469" font-size="16" fill="#7d8590">ETL · Medallion</text>
     <text x="640" y="375" font-size="21" font-weight="600" fill="#f0f6fc">Software Engineering</text>
     <text x="640" y="403" font-size="16" fill="#7d8590">FastAPI · REST API · React</text>
     <text x="640" y="425" font-size="16" fill="#7d8590">Next.js · TypeScript · Tailwind</text>
