@@ -130,5 +130,3 @@ Historique complet : [CHANGELOG.md](CHANGELOG.md).
 ## Auteur
 
 **Cédric NANA** · Consultant BI & Data · Qlik · Agentic AI · [GitHub](https://github.com/cnanaj-wq)
-
-Journal personnel de notes techniques, sans données clients.

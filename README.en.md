@@ -119,5 +119,3 @@ INDEX.md             generated index, by domain and month
 ## Author
 
 **Cédric NANA** · BI & Data Consultant · Qlik · Agentic AI · [GitHub](https://github.com/cnanaj-wq)
-
-Personal journal of technical notes, no client data.
