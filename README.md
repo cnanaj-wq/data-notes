@@ -19,20 +19,9 @@
 
 <p align="center">
   <a href="INDEX.md"><b>Lire les notes</b></a>
-  &nbsp;·&nbsp; <a href="#démarrage-rapide">Démarrage</a>
   &nbsp;·&nbsp; <a href="docs/automatisation.md">Automatisation</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Nouveautés</a>
 </p>
-
-## Démarrage rapide
-
-Prérequis : Python 3.12 et git, dépôt cloné avec droits d'écriture.
-
-```powershell
-python scripts/notes.py nouvelle "Airflow : relancer une tâche sans tout le DAG" --domaine "Data Engineering" --tags airflow
-# rédiger le brouillon créé dans file-attente/, le relire, puis passer « valide: non » à « valide: oui »
-git add file-attente ; git commit -m "brouillon : Airflow" ; git push
-```
 
 ## Pourquoi ce projet
 

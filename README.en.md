@@ -19,20 +19,9 @@
 
 <p align="center">
   <a href="INDEX.md"><b>Read the notes</b></a>
-  &nbsp;·&nbsp; <a href="#quick-start">Quick start</a>
   &nbsp;·&nbsp; <a href="docs/automatisation.md">Automation</a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a>
 </p>
-
-## Quick start
-
-Requirements: Python 3.12 and git, repository cloned with write access.
-
-```powershell
-python scripts/notes.py nouvelle "Airflow: rerun one task without the whole DAG" --domaine "Data Engineering" --tags airflow
-# write the draft created in file-attente/, review it, then change "valide: non" to "valide: oui"
-git add file-attente ; git commit -m "draft: Airflow" ; git push
-```
 
 ## Why this project
 
