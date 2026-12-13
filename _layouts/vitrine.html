@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.titre %}{{ page.titre }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <style>
+    :root {
+      --fond: #f6f8fa; --carte: #ffffff; --texte: #1f2328; --gris: #59636e;
+      --trait: #d8dee4; --bleu: #2f81f7; --bouton: #1f2328; --bouton-texte: #ffffff;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fond: #000000; --carte: #0d1117; --texte: #f0f6fc; --gris: #9198a1;
+        --trait: #30363d; --bleu: #4493f8; --bouton: #f0f6fc; --bouton-texte: #0d1117;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--fond); color: var(--texte);
+      font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+      padding: clamp(12px, 4vw, 40px);
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--bleu); outline-offset: 3px; border-radius: 6px; }
+    .carte { max-width: 760px; margin: 0 auto; background: var(--carte); border-radius: 20px; padding: clamp(20px, 5vw, 44px); }
+    html[lang="fr"] [lang="en"], html[lang="en"] [lang="fr"] { display: none; }
+    .entete { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .nom { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: .02em; }
+    .role { margin: 2px 0 0; color: var(--gris); font-size: .92rem; }
+    .langues { display: flex; gap: 2px; }
+    .langues button { font: inherit; font-size: .88rem; background: none; border: 0; color: var(--gris); cursor: pointer; padding: 4px 8px; border-radius: 6px; }
+    .langues button[aria-pressed="true"] { color: var(--texte); font-weight: 700; }
+    .trait { border: 0; border-top: 1px solid var(--trait); margin: 28px 0; }
+    .accroche-label { margin: 32px 0 6px; color: var(--bleu); font-weight: 600; font-size: .95rem; letter-spacing: .04em; }
+    h1 { margin: 0; font-size: clamp(1.6rem, 4.2vw, 2.1rem); line-height: 1.2; font-weight: 700; }
+    .accroche { margin: 12px 0 0; color: var(--gris); font-style: italic; max-width: 64ch; }
+    .domaines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
+    .domaines h3 { margin: 0 0 2px; font-size: .98rem; }
+    .domaines p { margin: 0; color: var(--gris); font-size: .86rem; }
+    .chiffres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    .chiffres strong { display: block; color: var(--bleu); font-size: 1.7rem; line-height: 1.2; }
+    .chiffres span { color: var(--gris); font-size: .92rem; }
+    h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .rubrique { border-top: 1px solid var(--trait); }
+    .rubrique:last-of-type { border-bottom: 1px solid var(--trait); }
+    .rubrique summary { list-style: none; display: grid; grid-template-columns: 24px 1fr 20px; gap: 12px; align-items: center; padding: 14px 2px; cursor: pointer; }
+    .rubrique summary::-webkit-details-marker { display: none; }
+    .rubrique summary b { display: block; font-size: 1rem; }
+    .rubrique summary small { display: block; color: var(--gris); font-size: .86rem; }
+    .rubrique svg { width: 20px; height: 20px; color: var(--bleu); }
+    .chevron { color: var(--gris) !important; transition: transform .2s ease; }
+    .rubrique[open] .chevron { transform: rotate(90deg); }
+    .liste { list-style: none; margin: 0 0 14px 36px; padding: 0; }
+    .liste li { padding: 6px 0; font-size: .92rem; }
+    .liste a { font-weight: 600; text-decoration: none; }
+    .liste a:hover { text-decoration: underline; }
+    .liste span { color: var(--gris); }
+    .calendrier { display: block; background: #ffffff; border-radius: 12px; padding: 12px; }
+    .calendrier img { display: block; width: 100%; height: auto; }
+    .bouton { display: flex; justify-content: center; align-items: center; gap: 10px; background: var(--bouton); color: var(--bouton-texte); text-decoration: none; font-weight: 600; padding: 14px 20px; border-radius: 999px; }
+    .bouton:hover { opacity: .9; }
+    .bouton svg { width: 20px; height: 20px; }
+    .pied { margin: 18px 0 0; text-align: center; color: var(--gris); font-size: .86rem; }
+    .note-corps h2 { margin-top: 28px; }
+    .note-corps pre { overflow-x: auto; background: var(--fond); padding: 14px; border-radius: 10px; font-size: .85rem; }
+    .retour { color: var(--gris); font-size: .9rem; }
+    @media (max-width: 560px) { .domaines { grid-template-columns: 1fr; } .chiffres { gap: 16px; } }
+    @media (prefers-reduced-motion: reduce) { .chevron { transition: none; } }
+  </style>
+</head>
+<body>
+  <main class="carte">
+    <header class="entete">
+      <div>
+        <p class="nom">CÉDRIC NANA</p>
+        <p class="role"><span lang="fr">Consultant senior BI &amp; Data | Applied AI Engineering</span><span lang="en">Senior BI &amp; Data Consultant | Applied AI Engineering</span></p>
+      </div>
+      <nav class="langues" aria-label="Langue / Language">
+        <button type="button" data-langue="fr" aria-pressed="true">FR</button>
+        <button type="button" data-langue="en" aria-pressed="false">EN</button>
+      </nav>
+    </header>
+    {% if page.titre %}<p class="retour"><a href="{{ '/' | relative_url }}">← <span lang="fr">Accueil</span><span lang="en">Home</span></a></p><h1>{{ page.titre }}</h1><div class="note-corps">{{ content }}</div>{% else %}{{ content }}{% endif %}
+    <p class="pied"><span lang="fr">Cédric NANA · Consultant indépendant BI, Data &amp; IA</span><span lang="en">Cédric NANA · Independent BI, Data &amp; AI Consultant</span></p>
+  </main>
+  <script>
+    (function () {
+      var boutons = document.querySelectorAll("[data-langue]");
+      function afficher(langue) {
+        document.documentElement.lang = langue;
+        boutons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.langue === langue)); });
+        try { localStorage.setItem("langue", langue); } catch (e) {}
+      }
+      boutons.forEach(function (b) { b.addEventListener("click", function () { afficher(b.dataset.langue); }); });
+      var choix = location.hash === "#en" ? "en" : null;
+      try { choix = choix || localStorage.getItem("langue"); } catch (e) {}
+      afficher(choix === "en" ? "en" : "fr");
+    })();
+  </script>
+</body>
+</html>

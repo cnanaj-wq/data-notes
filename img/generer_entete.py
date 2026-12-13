@@ -89,11 +89,13 @@ THEMES = {
 LANGUES = {
     "": {
         "titre": "Du besoin métier à la solution technique.",
+        "role": "Consultant BI &amp; Data · Qlik · Agentic AI",
         "sous_titre": "Conception, développement et déploiement de solutions Data &amp; IA intégrant sécurité, gouvernance et observabilité.",
         "traduction": {},
     },
     "-en": {
         "titre": "From business needs to working solutions.",
+        "role": "BI &amp; Data Consultant · Qlik · Agentic AI",
         "sous_titre": "Design, development and deployment of Data &amp; AI solutions with built-in security, governance and observability.",
         "traduction": {"Agents Hermes": "Hermes agents", "RGPD": "GDPR"},
     },
@@ -146,6 +148,8 @@ def svg(c: dict, langue: dict) -> str:
   <rect x="40" y="40" width="1200" height="{h - 40}" rx="28" fill="{c["carte"]}"/>
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <text x="100" y="135" font-size="28" font-weight="600" fill="#2f81f7" letter-spacing="1.5">DATA &amp; AI SOLUTIONS ENGINEERING</text>
+    <text x="1180" y="122" text-anchor="end" font-size="24" font-weight="700" fill="{c["titre"]}">Cédric NANA</text>
+    <text x="1180" y="150" text-anchor="end" font-size="17" fill="{c["texte"]}">{langue["role"]}</text>
     <text x="100" y="215" font-size="54" font-weight="700" fill="{c["titre"]}">{langue["titre"]}</text>
     <text x="100" y="278" font-size="21" font-style="italic" fill="{c["texte"]}">{langue["sous_titre"]}</text>
     <rect x="100" y="320" width="1080" height="2" fill="{c["trait"]}"/>

@@ -1,8 +1,14 @@
-title: data-notes
-description: Journal de notes techniques Data & IA, publiées automatiquement après validation.
+title: Cédric NANA · Technical Insights & Engineering Projects
+description: Du besoin métier à la solution technique. Consultant senior BI & Data, Applied AI Engineering.
 exclude:
   - tests/
   - scripts/
   - controle/
+  - file-attente/
   - requirements.txt
   - ruff.toml
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: vitrine

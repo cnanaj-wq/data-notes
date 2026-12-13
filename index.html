@@ -1,41 +1,90 @@
 ---
-layout: default
-title: data-notes
+layout: vitrine
 ---
-{% capture fr %}{% include_relative README.md %}{% endcapture %}
-{% capture en %}{% include_relative README.en.md %}{% endcapture %}
-<div id="langue-fr" lang="fr">
-{{ fr | markdownify | replace: 'href="README.md"', 'href="#fr"' | replace: 'href="README.en.md"', 'href="#en"' | replace: '.md"', '.html"' | replace: '.md#', '.html#' }}
+{% assign notes = site.pages | where_exp: "p", "p.path contains 'notes/20'" | sort: "date" | reverse %}
+<p class="accroche-label">Data &amp; AI Solutions Engineering</p>
+<h1><span lang="fr">Du besoin métier à la solution technique.</span><span lang="en">From business needs to working solutions.</span></h1>
+<p class="accroche"><span lang="fr">Conception, développement et déploiement de solutions Data &amp; IA intégrant sécurité, gouvernance et observabilité.</span><span lang="en">Design, development and deployment of Data &amp; AI solutions with built-in security, governance and observability.</span></p>
+
+<hr class="trait">
+
+<div class="domaines">
+  <div><h3>Business Intelligence</h3><p>QlikView · Qlik Sense · Qlik Cloud · Power BI · Spotfire · <span lang="fr">BI augmentée</span><span lang="en">Augmented BI</span></p></div>
+  <div><h3>Data Engineering</h3><p>Python · SQL · Spark · Airflow · PostgreSQL · BigQuery · Snowflake</p></div>
+  <div><h3>Software Engineering</h3><p>FastAPI · REST API · React · Next.js · TypeScript</p></div>
+  <div><h3>Cloud Engineering</h3><p>AWS · GCP · Kubernetes · Terraform · Docker · Cloud Run</p></div>
+  <div><h3>GenAI</h3><p>OpenAI · Claude · Mistral · Ollama · RAG · pgvector</p></div>
+  <div><h3>Agentic AI</h3><p>MCP · LangGraph · LangChain · Multi-Agent Orchestration</p></div>
+  <div><h3>DataOps &amp; Observability</h3><p>CI/CD · GitHub Actions · Grafana · Prometheus · FinOps</p></div>
+  <div><h3>Governance &amp; Security</h3><p>Data Quality · RBAC · ABAC · Audit trail · <span lang="fr">RGPD</span><span lang="en">GDPR</span></p></div>
 </div>
-<div id="langue-en" lang="en" hidden>
-{{ en | markdownify | replace: 'href="README.md"', 'href="#fr"' | replace: 'href="README.en.md"', 'href="#en"' | replace: '.md"', '.html"' | replace: '.md#', '.html#' }}
+
+<hr class="trait">
+
+<div class="chiffres">
+  <div><strong lang="fr">18 ans</strong><strong lang="en">18 years</strong><span lang="fr">d'expérience BI &amp; Data</span><span lang="en">in BI &amp; Data</span></div>
+  <div><strong lang="fr">10+ ans</strong><strong lang="en">10+ years</strong><span lang="fr">d'expertise Qlik</span><span lang="en">of Qlik expertise</span></div>
 </div>
-<script>
-  // Bascule FR / EN sur la même page, sans rechargement ; le choix est retenu.
-  (function () {
-    var blocs = { fr: document.getElementById("langue-fr"), en: document.getElementById("langue-en") };
-    function afficher(langue) {
-      if (!blocs[langue]) return;
-      Object.keys(blocs).forEach(function (l) { blocs[l].hidden = l !== langue; });
-      document.documentElement.lang = langue;
-      try { localStorage.setItem("langue", langue); } catch (e) {}
-    }
-    document.addEventListener("click", function (e) {
-      var lien = e.target.closest("a[href^='#']");
-      if (!lien) return;
-      var cible = lien.getAttribute("href").slice(1);
-      e.preventDefault();
-      if (cible === "fr" || cible === "en") {
-        afficher(cible);
-        history.replaceState(null, "", cible === "en" ? "#en" : location.pathname);
-        window.scrollTo({ top: 0 });
-        return;
-      }
-      var actif = blocs.fr.hidden ? blocs.en : blocs.fr;
-      var titre = actif.querySelector("[id='" + decodeURIComponent(cible).replace(/'/g, "\\'") + "']");
-      if (titre) titre.scrollIntoView({ behavior: "smooth" });
-    });
-    var depart = location.hash === "#en" ? "en" : (localStorage.getItem("langue") || "fr");
-    afficher(depart);
-  })();
-</script>
+
+<hr class="trait">
+
+<h2>Technical Insights &amp; Engineering Projects</h2>
+
+<details class="rubrique">
+  <summary>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="7" r="4"/><circle cx="6.5" cy="16" r="4"/><circle cx="17.5" cy="16" r="4"/></svg>
+    <span><b>MVP Showcase</b><small lang="fr">Solutions métiers et démonstrateurs en ligne</small><small lang="en">Business solutions and live demos</small></span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </summary>
+  <ul class="liste">
+    <li><a href="https://cnanaj-wq.github.io/pilotage-fidelisation/">Pilotage fidélisation</a> <span lang="fr">· anticiper l'attrition client, Power BI et Qlik Sense</span><span lang="en">· anticipate customer churn, Power BI and Qlik Sense</span></li>
+    <li><a href="https://cnanaj-wq.github.io/migration-spotfire-qlik-sense/">Migration Spotfire → Qlik Sense</a> <span lang="fr">· un tableau de bord migré à la main puis par script</span><span lang="en">· a dashboard migrated by hand, then by script</span></li>
+    <li><a href="https://cnanaj-wq.github.io/mistral-ai/">Mistral : Spotfire → Qlik</a> <span lang="fr">· expressions converties par IA, contrôlées dans Qlik</span><span lang="en">· AI-converted expressions, checked in Qlik</span></li>
+    <li><a href="https://cnanaj-wq.github.io/veloriax-assurance-labs/">Veloriax Assurance Labs</a> <span lang="fr">· BI augmentée pour l'assurance IARD</span><span lang="en">· augmented BI for P&amp;C insurance</span></li>
+    <li><a href="https://cnanaj-wq.github.io/RAG-Enterprise-Lab/">RAG Enterprise Lab</a> <span lang="fr">· RAG gouverné, droits d'accès et journal d'audit</span><span lang="en">· governed RAG with access rights and audit trail</span></li>
+    <li><a href="https://cnanaj-wq.github.io/hermes-brief-bi/">Hermes Brief BI</a> <span lang="fr">· un agent livre un brief BI chiffré dans Telegram</span><span lang="en">· an agent delivers a BI brief in Telegram</span></li>
+  </ul>
+</details>
+
+<details class="rubrique">
+  <summary>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
+    <span><b>Engineering Labs</b><small lang="fr">Architectures et expérimentations techniques</small><small lang="en">Architectures and technical experiments</small></span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </summary>
+  <ul class="liste">
+    <li><a href="https://github.com/cnanaj-wq/qlik-airflow-lab">Qlik Airflow Lab</a> <span lang="fr">· orchestrer les rechargements Qlik Cloud</span><span lang="en">· orchestrate Qlik Cloud reloads</span></li>
+    <li><a href="https://github.com/cnanaj-wq/pipeline-lens-lab">Pipeline Lens Lab</a> <span lang="fr">· un pipeline Airflow 3 lisible de bout en bout</span><span lang="en">· an Airflow 3 pipeline readable end to end</span></li>
+    <li><a href="https://github.com/cnanaj-wq/qlik-reload-monitor">Qlik Reload Monitor</a> <span lang="fr">· surveiller rechargements, QVD et historique</span><span lang="en">· monitor reloads, QVDs and history</span></li>
+    <li><a href="https://github.com/cnanaj-wq/lab-sales-analysis">Lab Sales Analysis</a> <span lang="fr">· pipeline de ventes pour 450 magasins</span><span lang="en">· sales pipeline for 450 stores</span></li>
+    <li><a href="https://github.com/cnanaj-wq/bi-agent-investigator">BI Agent Investigator</a> <span lang="fr">· un agent MCP enquête dans Qlik Sense</span><span lang="en">· an MCP agent investigates in Qlik Sense</span></li>
+    <li><a href="https://github.com/cnanaj-wq/GenAI-Enterprise-Lab">GenAI Enterprise Lab</a> <span lang="fr">· socle GenAI : agents, RAG, évaluation</span><span lang="en">· GenAI foundation: agents, RAG, evaluation</span></li>
+    <li><a href="https://github.com/cnanaj-wq/bi-migration-framework">BI Migration Framework</a> <span lang="fr">· piloter une migration BI « as code »</span><span lang="en">· run a BI migration as code</span></li>
+  </ul>
+</details>
+
+<details class="rubrique">
+  <summary>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>
+    <span><b>Technical Insights</b><small lang="fr">Notes techniques et retours d'expérience</small><small lang="en">Technical notes and lessons learned</small></span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </summary>
+  <ul class="liste">
+    {% for n in notes limit: 5 %}
+    <li><a href="{{ n.url | relative_url }}">{{ n.titre }}</a> <span>· {{ n.domaine }}</span></li>
+    {% endfor %}
+    <li><a href="INDEX.html"><span lang="fr">Toutes les notes</span><span lang="en">All notes (in French)</span></a></li>
+  </ul>
+</details>
+
+<hr class="trait">
+
+<h2><span lang="fr">Contributions GitHub</span><span lang="en">GitHub contributions</span></h2>
+<a class="calendrier" href="https://github.com/cnanaj-wq"><img src="https://ghchart.rshah.org/2f81f7/cnanaj-wq" alt="Calendrier des contributions GitHub de Cédric NANA" loading="lazy" width="663" height="104"></a>
+
+<hr class="trait">
+
+<a class="bouton" href="https://github.com/cnanaj-wq">
+  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+  <span lang="fr">Découvrir mes réalisations sur GitHub</span><span lang="en">Explore my work on GitHub</span>
+</a>

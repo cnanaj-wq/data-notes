@@ -3,6 +3,8 @@
   <rect x="40" y="40" width="1200" height="643" rx="28" fill="#ffffff"/>
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <text x="100" y="135" font-size="28" font-weight="600" fill="#2f81f7" letter-spacing="1.5">DATA &amp; AI SOLUTIONS ENGINEERING</text>
+    <text x="1180" y="122" text-anchor="end" font-size="24" font-weight="700" fill="#1f2328">Cédric NANA</text>
+    <text x="1180" y="150" text-anchor="end" font-size="17" fill="#59636e">BI &amp; Data Consultant · Qlik · Agentic AI</text>
     <text x="100" y="215" font-size="54" font-weight="700" fill="#1f2328">From business needs to working solutions.</text>
     <text x="100" y="278" font-size="21" font-style="italic" fill="#59636e">Design, development and deployment of Data &amp; AI solutions with built-in security, governance and observability.</text>
     <rect x="100" y="320" width="1080" height="2" fill="#d0d7de"/>
