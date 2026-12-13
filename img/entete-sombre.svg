@@ -4,7 +4,7 @@
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <text x="100" y="135" font-size="28" font-weight="600" fill="#2f81f7" letter-spacing="1.5">DATA &amp; AI SOLUTIONS ENGINEERING</text>
     <text x="100" y="215" font-size="54" font-weight="700" fill="#f0f6fc">Du besoin métier à la solution technique.</text>
-    <text x="100" y="280" font-size="27" font-style="italic" fill="#9198a1">Conception, développement et déploiement de solutions Data &amp; IA appliquées aux métiers.</text>
+    <text x="100" y="278" font-size="21" font-style="italic" fill="#9198a1">Conception, développement et déploiement de solutions Data &amp; IA intégrant sécurité, gouvernance et observabilité.</text>
     <rect x="100" y="320" width="1080" height="2" fill="#30363d"/>
     <text x="100" y="375" font-size="21" font-weight="600" fill="#f0f6fc">Business Intelligence</text>
     <text x="100" y="403" font-size="16" fill="#7d8590">QlikView · Qlik Sense · Qlik Cloud</text>

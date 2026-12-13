@@ -132,7 +132,7 @@ def svg(c: dict) -> str:
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <text x="100" y="135" font-size="28" font-weight="600" fill="#2f81f7" letter-spacing="1.5">DATA &amp; AI SOLUTIONS ENGINEERING</text>
     <text x="100" y="215" font-size="54" font-weight="700" fill="{c["titre"]}">Du besoin métier à la solution technique.</text>
-    <text x="100" y="280" font-size="27" font-style="italic" fill="{c["texte"]}">Conception, développement et déploiement de solutions Data &amp; IA appliquées aux métiers.</text>
+    <text x="100" y="278" font-size="21" font-style="italic" fill="{c["texte"]}">Conception, développement et déploiement de solutions Data &amp; IA intégrant sécurité, gouvernance et observabilité.</text>
     <rect x="100" y="320" width="1080" height="2" fill="{c["trait"]}"/>
     {chr(10).join("    " + b for b in blocs).strip()}
   </g>
