@@ -17,12 +17,6 @@
   <img src="https://img.shields.io/badge/python-3.12-1f6feb" alt="Python 3.12" />
 </p>
 
-<p align="center">
-  <a href="INDEX.md"><b>Read the notes</b></a>
-  &nbsp;·&nbsp; <a href="docs/automatisation.md">Automation</a>
-  &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a>
-</p>
-
 ## Contributing, security, license
 
 [Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · Code under [MIT](LICENSE), notes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

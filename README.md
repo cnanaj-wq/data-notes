@@ -17,12 +17,6 @@
   <img src="https://img.shields.io/badge/python-3.12-1f6feb" alt="Python 3.12" />
 </p>
 
-<p align="center">
-  <a href="INDEX.md"><b>Lire les notes</b></a>
-  &nbsp;·&nbsp; <a href="docs/automatisation.md">Automatisation</a>
-  &nbsp;·&nbsp; <a href="CHANGELOG.md">Nouveautés</a>
-</p>
-
 ## Nouveautés
 
 - **2026-12-13 · v1.1.0** : publication par GitHub Actions à 19 h (Paris), file d'attente avec validation humaine, alternance des 8 domaines, contrôles anti-doublons et anti-secrets, journal annuel, pause et reprise.
