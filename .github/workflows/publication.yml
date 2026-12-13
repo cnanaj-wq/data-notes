@@ -1,0 +1,92 @@
+name: Publication quotidienne
+
+# 19 h, heure de Paris. GitHub planifie en UTC : 18 h UTC en hiver (UTC+1),
+# 17 h UTC en été (UTC+2). Les deux créneaux sont déclarés ; l'étape « Créneau »
+# ne garde que celui qui correspond à 19 h à Paris le jour de l'exécution.
+on:
+  schedule:
+    - cron: "0 17 * * *"
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai à blanc (affiche la note retenue, ne publie rien)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    # Pause : variable de dépôt PUBLICATION_ACTIVE=false (Settings → Secrets and variables → Actions → Variables).
+    if: vars.PUBLICATION_ACTIVE != 'false'
+    steps:
+      - name: Créneau
+        id: creneau
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          decalage=$(TZ=Europe/Paris date +%z)
+          echo "Déclencheur : ${{ github.event_name }} · cron : ${CRON:-aucun} · décalage Paris : $decalage"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] \
+             || { [ "$CRON" = "0 18 * * *" ] && [ "$decalage" = "+0100" ]; } \
+             || { [ "$CRON" = "0 17 * * *" ] && [ "$decalage" = "+0200" ]; }; then
+            echo "lancer=oui" >> "$GITHUB_OUTPUT"
+          else
+            echo "Créneau hors 19 h à Paris : rien à faire."
+            echo "lancer=non" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.creneau.outputs.lancer == 'oui'
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        if: steps.creneau.outputs.lancer == 'oui'
+        with:
+          python-version: "3.12"
+
+      - name: Contrôles avant publication
+        if: steps.creneau.outputs.lancer == 'oui'
+        run: |
+          pip install -q -r requirements.txt
+          pytest -q
+          python scripts/notes.py verifier
+
+      - name: Recherche de secrets dans tout le dépôt (Gitleaks)
+        if: steps.creneau.outputs.lancer == 'oui'
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks detect --source . --no-banner --redact --exit-code 1
+
+      - name: Publication
+        if: steps.creneau.outputs.lancer == 'oui'
+        env:
+          ESSAI: ${{ github.event_name == 'workflow_dispatch' && inputs.essai }}
+        run: |
+          # Les commits portent l'identité de l'auteur des notes, pas celle du robot.
+          git config user.name "Cedric NANA"
+          git config user.email "270773781+cnanaj-wq@users.noreply.github.com"
+          if [ "$ESSAI" = "true" ]; then
+            python scripts/notes.py publier --dry-run | tee sortie.txt
+          else
+            python scripts/notes.py publier --push | tee sortie.txt
+          fi
+
+      - name: Résumé
+        if: always() && steps.creneau.outputs.lancer == 'oui'
+        run: |
+          {
+            echo "## Publication du $(TZ=Europe/Paris date '+%Y-%m-%d %H:%M %Z')"
+            echo
+            echo '```'
+            cat sortie.txt 2>/dev/null || echo "Pas de sortie : une étape précédente a échoué."
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,4 +1,4 @@
-import datetime as dt
+import subprocess
 import sys
 from pathlib import Path
 
@@ -7,61 +7,167 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import notes
 
-CORPS_LONG = " ".join(["mot"] * (notes.MIN_MOTS + 5))
+AROBASE = chr(64)  # « @ », assemblé pour que les faux secrets ne figurent pas en clair
+CORPS = " ".join(["mot"] * (notes.MIN_MOTS + 5))
 
 
 @pytest.fixture
-def racine(tmp_path, monkeypatch):
-    monkeypatch.setattr(notes, "RACINE", tmp_path)
-    monkeypatch.setattr(notes, "DOSSIER_NOTES", tmp_path / "notes")
+def depot(tmp_path, monkeypatch):
+    for nom, valeur in {
+        "RACINE": tmp_path,
+        "DOSSIER_NOTES": tmp_path / "notes",
+        "DOSSIER_ATTENTE": tmp_path / "file-attente",
+        "DOSSIER_JOURNAL": tmp_path / "journal",
+        "FICHIER_INDEX": tmp_path / "INDEX.md",
+        "FICHIER_MOTS_INTERDITS": tmp_path / "controle" / "mots-interdits.txt",
+    }.items():
+        monkeypatch.setattr(notes, nom, valeur)
+    (tmp_path / "notes").mkdir()
+    git = ["git", "-C", str(tmp_path)]
+    subprocess.run([*git, "init", "-q", "-b", "main"], check=True)
+    subprocess.run([*git, "config", "user.name", "Test"], check=True)
+    subprocess.run([*git, "config", "user.email", "test" + AROBASE + "example.com"], check=True)
     return tmp_path
 
 
-def ecrire(racine: Path, nom: str, entete: str, corps: str) -> Path:
-    chemin = racine / "notes" / nom
-    chemin.parent.mkdir(parents=True, exist_ok=True)
-    chemin.write_text(f"---\n{entete}\n---\n{corps}\n", encoding="utf-8")
+def ecrire(
+    dossier: Path,
+    nom: str,
+    *,
+    titre="Note",
+    date="2026-12-01",
+    domaine="GenAI",
+    valide=None,
+    corps=CORPS,
+) -> Path:
+    dossier.mkdir(parents=True, exist_ok=True)
+    ligne_valide = f"valide: {valide}\n" if valide else ""
+    chemin = dossier / nom
+    chemin.write_text(
+        f"---\ntitre: {titre}\ndate: {date}\ndomaine: {domaine}\ntags: [test]\n"
+        f"{ligne_valide}---\n{corps}\n",
+        encoding="utf-8",
+    )
     return chemin
 
 
-def test_slugifier_retire_accents_et_ponctuation():
+def test_slugifier():
     assert notes.slugifier("Qlik : chargement incrémental !") == "qlik-chargement-incremental"
 
 
-def test_note_complete_est_valide(racine):
-    chemin = ecrire(racine, "a.md", "titre: A\ndate: 2026-12-13\ntags: [qlik]", CORPS_LONG)
-    note = notes.lire_note(chemin)
+def test_note_complete_valide(depot):
+    note = notes.lire_note(ecrire(depot / "notes", "a.md"))
     assert note.erreurs == []
-    assert note.tags == ["qlik"]
 
 
-def test_note_trop_courte_est_refusee(racine):
-    chemin = ecrire(racine, "b.md", "titre: B\ndate: 2026-12-13\ntags: [qlik]", "trop court")
-    assert any("trop courte" in e for e in notes.lire_note(chemin).erreurs)
+def test_controles_en_tete_et_longueur(depot):
+    chemin = ecrire(depot / "notes", "b.md", date="13/12/2026", domaine="Inconnu", corps="court")
+    erreurs = " ".join(notes.lire_note(chemin).erreurs)
+    assert "date invalide" in erreurs and "domaine" in erreurs and "trop courte" in erreurs
 
 
-def test_code_ne_compte_pas_dans_les_mots(racine):
-    code = "```\n" + CORPS_LONG + "\n```"
-    chemin = ecrire(racine, "c.md", "titre: C\ndate: 2026-12-13\ntags: [sql]", code)
+def test_code_non_compte(depot):
+    chemin = ecrire(depot / "notes", "c.md", corps="```\n" + CORPS + "\n```")
     assert notes.lire_note(chemin).mots == 0
 
 
-def test_champs_et_date_controles(racine):
-    chemin = ecrire(racine, "d.md", "titre: D\ndate: 13/12/2026\ntags:", CORPS_LONG)
-    erreurs = notes.lire_note(chemin).erreurs
-    assert any("tags" in e for e in erreurs)
-    assert any("date invalide" in e for e in erreurs)
+def test_brouillon_cree_non_valide_et_refuse(depot):
+    chemin = notes.creer("Ma note", "GenAI", ["rag"])
+    note = notes.lire_note(chemin)
+    assert not note.valide
+    assert any("repères" in e for e in note.erreurs)
 
 
-def test_modele_cree_est_refuse_tant_que_vide(racine):
-    chemin = notes.creer("Ma note", ["dbt"], dt.date(2026, 12, 13))
-    assert chemin.name == "2026-12-13-ma-note.md"
-    assert notes.lire_note(chemin).erreurs  # le modèle seul ne suffit pas
+@pytest.mark.parametrize(
+    "secret",
+    [
+        "AK" + "IA" + "ABCDEFGHIJKLMNOP",
+        "gh" + "p_" + "a" * 36,
+        "pass" + "word = Sup3rSecret",
+        "postgres://admin:motdepasse" + AROBASE + "serveur/base",
+        "contact : jean.dupont" + AROBASE + "entreprise.fr",
+        "-----BEGIN RSA " + "PRIVATE KEY-----",
+    ],
+)
+def test_secrets_detectes(depot, secret):
+    chemin = ecrire(depot / "notes", "s.md", corps=CORPS + "\n" + secret)
+    assert notes.controler_confidentialite(notes.lire_note(chemin))
 
 
-def test_index_ignore_les_notes_invalides(racine):
-    ecrire(racine, "ok.md", "titre: OK\ndate: 2026-12-13\ntags: [qlik]", CORPS_LONG)
-    ecrire(racine, "ko.md", "titre: KO\ndate: 2026-12-13\ntags: [qlik]", "court")
-    index = notes.generer_index(notes.toutes_les_notes())
-    assert "1 notes" in index
-    assert "[OK]" in index and "[KO]" not in index
+def test_mots_interdits(depot):
+    (depot / "controle").mkdir()
+    (depot / "controle" / "mots-interdits.txt").write_text(
+        "# clients\nAcmeCorp\n", encoding="utf-8"
+    )
+    chemin = ecrire(depot / "notes", "m.md", corps=CORPS + " chez AcmeCorp")
+    assert notes.controler_confidentialite(notes.lire_note(chemin)) == ["mot interdit « AcmeCorp »"]
+
+
+def test_doublons(depot):
+    publiee = notes.lire_note(ecrire(depot / "notes", "p.md", titre="Même titre"))
+    meme_titre = notes.lire_note(ecrire(depot / "file-attente", "q.md", titre="Même   titre"))
+    meme_corps = notes.lire_note(ecrire(depot / "file-attente", "r.md", titre="Autre"))
+    assert notes.doublons(meme_titre, [publiee])
+    assert notes.doublons(meme_corps, [publiee])
+
+
+def test_alternance_des_domaines(depot):
+    publiees = [
+        notes.lire_note(
+            ecrire(depot / "notes", "1.md", titre="A", date="2026-12-01", domaine="GenAI")
+        ),
+        notes.lire_note(
+            ecrire(depot / "notes", "2.md", titre="B", date="2026-12-02", domaine="Agentic AI")
+        ),
+    ]
+    attente = depot / "file-attente"
+    c1 = notes.lire_note(
+        ecrire(attente, "x.md", titre="X", domaine="Agentic AI", corps=CORPS + " x")
+    )
+    c2 = notes.lire_note(ecrire(attente, "y.md", titre="Y", domaine="GenAI", corps=CORPS + " y"))
+    c3 = notes.lire_note(
+        ecrire(attente, "z.md", titre="Z", domaine="Cloud Engineering", corps=CORPS + " z")
+    )
+    assert notes.choisir([c1, c2, c3], publiees).titre == "Z"  # domaine jamais publié
+    assert notes.choisir([c1, c2], publiees).titre == "Y"  # pas deux fois de suite le même
+
+
+def test_publication_complete(depot):
+    ecrire(
+        depot / "file-attente", "brouillon.md", titre="À relire", valide="non", corps=CORPS + " a"
+    )
+    ecrire(depot / "file-attente", "prete.md", titre="Prête", valide="oui", corps=CORPS + " b")
+    assert notes.publier(pousser=False, essai=False) == 0
+    jour = notes.maintenant().date()
+    publiee = depot / "notes" / f"{jour:%Y}" / f"{jour:%m}" / f"{jour.isoformat()}-prete.md"
+    assert publiee.exists() and "valide:" not in publiee.read_text(encoding="utf-8")
+    assert not (depot / "file-attente" / "prete.md").exists()
+    assert (depot / "file-attente" / "brouillon.md").exists()
+    assert "Prête" in (depot / "journal" / f"{jour:%Y}.md").read_text(encoding="utf-8")
+    log = subprocess.run(
+        ["git", "-C", str(depot), "log", "--oneline"], check=False, capture_output=True, text=True
+    )
+    assert log.stdout.count("\n") == 1
+    # Deuxième passage le même jour : aucun nouveau commit.
+    ecrire(depot / "file-attente", "autre.md", titre="Autre", valide="oui", corps=CORPS + " c")
+    notes.publier(pousser=False, essai=False)
+    log = subprocess.run(
+        ["git", "-C", str(depot), "log", "--oneline"], check=False, capture_output=True, text=True
+    )
+    assert log.stdout.count("\n") == 1
+
+
+def test_rien_a_publier_sans_validation(depot):
+    ecrire(depot / "file-attente", "b.md", valide="non")
+    assert notes.publier(pousser=False, essai=False) == 0
+    log = subprocess.run(
+        ["git", "-C", str(depot), "log"], check=False, capture_output=True, text=True
+    )
+    assert log.returncode != 0  # aucun commit
+
+
+def test_index_par_domaine(depot):
+    ecrire(depot / "notes", "ok.md", titre="OK", domaine="Business Intelligence")
+    ecrire(depot / "notes", "ko.md", titre="KO", corps="court")
+    index = notes.generer_index(notes.notes_publiees())
+    assert "1 notes" in index and "**Business Intelligence** (1)" in index and "[KO]" not in index

@@ -1,0 +1,8 @@
+title: data-notes
+description: Journal de notes techniques Data & IA, publiées automatiquement après validation.
+exclude:
+  - tests/
+  - scripts/
+  - controle/
+  - requirements.txt
+  - ruff.toml

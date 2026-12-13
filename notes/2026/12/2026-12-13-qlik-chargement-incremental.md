@@ -1,6 +1,7 @@
 ---
 titre: Qlik Sense — chargement incrémental insert, update et delete
 date: 2026-12-13
+domaine: Business Intelligence
 tags: [qlik, etl, performance]
 ---
 

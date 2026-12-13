@@ -1,0 +1,2 @@
+# Un mot ou une expression par ligne : noms de clients, projets confidentiels, serveurs internes.
+# Une note qui en contient un n'est jamais publiée. Les lignes qui commencent par # sont ignorées.

@@ -19,6 +19,10 @@ Ouvre une issue avec le modèle proposé. Indique ce que tu as lancé, ce que tu
 
 3. Ouvre une pull request qui explique le pourquoi du changement.
 
+## Proposer une note
+
+Crée un brouillon avec `python scripts/notes.py nouvelle "Titre" --domaine "…"`. Il reste dans `file-attente/` avec `valide: non` jusqu'à sa relecture.
+
 ## Règles
 
 - Aucune donnée personnelle, aucun secret, aucune donnée client dans les notes.

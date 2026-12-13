@@ -1,46 +1,113 @@
-"""Outils du journal data-notes : créer, vérifier, indexer et publier des notes.
+"""Journal data-notes : créer, vérifier, indexer et publier des notes techniques.
 
 Usage :
-    python scripts/notes.py nouvelle "Titre de la note" --tags qlik,etl
+    python scripts/notes.py nouvelle "Titre" --domaine "Data Engineering" --tags airflow,etl
     python scripts/notes.py verifier
     python scripts/notes.py index
-    python scripts/notes.py publier [--push]
+    python scripts/notes.py publier [--push] [--dry-run]
 
-`publier` ne crée un commit que pour une note réelle : elle doit passer `verifier`
-(en-tête complet, au moins MIN_MOTS mots hors en-tête). Sans note nouvelle ou
-modifiée, rien n'est commité.
+Circuit d'une note :
+    file-attente/  brouillon rédigé, « valide: non »
+    → relecture humaine, passage à « valide: oui »
+    → publication automatique (une note par jour au plus, domaine alterné)
+    → notes/AAAA/MM/, journal/AAAA.md et INDEX.md mis à jour dans le même commit.
+
+`publier` ne crée aucun commit si aucune note validée n'est prête, si une note
+du jour a déjà été publiée, ou si la note candidate échoue à un contrôle
+(en-tête, longueur, doublon, secret, mot interdit).
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import re
 import subprocess
 import sys
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 RACINE = Path(__file__).resolve().parent.parent
 DOSSIER_NOTES = RACINE / "notes"
+DOSSIER_ATTENTE = RACINE / "file-attente"
+DOSSIER_JOURNAL = RACINE / "journal"
 FICHIER_INDEX = RACINE / "INDEX.md"
+FICHIER_MOTS_INTERDITS = RACINE / "controle" / "mots-interdits.txt"
+FUSEAU = ZoneInfo("Europe/Paris")
 MIN_MOTS = 80
-CHAMPS_OBLIGATOIRES = ("titre", "date", "tags")
+DOMAINES = (
+    "Business Intelligence",
+    "Data Engineering",
+    "Software Engineering",
+    "Cloud Engineering",
+    "GenAI",
+    "Agentic AI",
+    "DataOps & Observability",
+    "Governance & Security",
+)
+CHAMPS_OBLIGATOIRES = ("titre", "date", "domaine", "tags")
+REPERES_MODELE = r"<(Le problème|L'idée clé|code, requête|point 1)"
+
+# Motifs de secrets et de données personnelles refusés dans une note.
+MOTIFS_SECRETS = {
+    "clé AWS": r"\b(AKIA|ASIA)[0-9A-Z]{16}\b",
+    "jeton GitHub": r"\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{40,}",
+    "clé d'API (sk-)": r"\bsk-(ant-|proj-)?[A-Za-z0-9_\-]{20,}",
+    "clé Google": r"\bAIza[0-9A-Za-z_\-]{35}\b",
+    "jeton Slack": r"\bxox[abprs]-[A-Za-z0-9\-]{10,}",
+    "clé privée": r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
+    "jeton JWT": r"\beyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}",
+    "mot de passe en clair": r"(?i)\b(password|passwd|pwd|mot[_ ]de[_ ]passe)\s*[:=]\s*['\"]?[^\s'\"<>]{4,}",
+    "chaîne de connexion": r"(?i)\b[a-z+]+://[^\s:/@]+:[^\s@/]{3,}@",
+    "adresse e-mail": r"\b[A-Za-z0-9._%+\-]+@(?!example\.(com|org)\b)[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b",
+    "IBAN": r"\bFR\d{2}[ ]?(\d{4}[ ]?){5}\d{3}\b",
+}
 
 
 @dataclass
 class Note:
     chemin: Path
-    titre: str = ""
-    date: str = ""
-    tags: list[str] = field(default_factory=list)
+    champs: dict[str, str] = field(default_factory=dict)
+    corps: str = ""
     mots: int = 0
     erreurs: list[str] = field(default_factory=list)
 
     @property
+    def titre(self) -> str:
+        return self.champs.get("titre", "").strip("\"'")
+
+    @property
+    def date(self) -> str:
+        return self.champs.get("date", "")
+
+    @property
+    def domaine(self) -> str:
+        return self.champs.get("domaine", "")
+
+    @property
+    def tags(self) -> list[str]:
+        brut = self.champs.get("tags", "").strip("[]")
+        return [t.strip() for t in brut.split(",") if t.strip()]
+
+    @property
+    def valide(self) -> bool:
+        return self.champs.get("valide", "").lower() in {"oui", "yes", "true"}
+
+    @property
     def relatif(self) -> str:
         return self.chemin.relative_to(RACINE).as_posix()
+
+    @property
+    def empreinte(self) -> str:
+        texte = re.sub(r"\W+", " ", self.corps.lower()).strip()
+        return hashlib.sha256(texte.encode()).hexdigest()
+
+
+def maintenant() -> dt.datetime:
+    return dt.datetime.now(FUSEAU)
 
 
 def slugifier(texte: str) -> str:
@@ -51,48 +118,97 @@ def slugifier(texte: str) -> str:
 
 def lire_note(chemin: Path) -> Note:
     note = Note(chemin=chemin)
-    contenu = chemin.read_text(encoding="utf-8")
+    contenu = chemin.read_text(encoding="utf-8").replace("\r\n", "\n")
     bloc = re.match(r"^---\n(.*?)\n---\n(.*)$", contenu, re.DOTALL)
     if not bloc:
         note.erreurs.append("en-tête --- manquant")
         return note
-    entete, corps = bloc.groups()
-    champs = {}
+    entete, note.corps = bloc.groups()
     for ligne in entete.splitlines():
         if ":" in ligne:
             cle, valeur = ligne.split(":", 1)
-            champs[cle.strip()] = valeur.strip()
+            note.champs[cle.strip()] = valeur.strip()
     for champ in CHAMPS_OBLIGATOIRES:
-        if not champs.get(champ):
+        if not note.champs.get(champ):
             note.erreurs.append(f"champ « {champ} » vide ou absent")
-    note.titre = champs.get("titre", "").strip("\"'")
-    note.date = champs.get("date", "")
-    note.tags = [t.strip() for t in champs.get("tags", "").strip("[]").split(",") if t.strip()]
+    if note.domaine and note.domaine not in DOMAINES:
+        note.erreurs.append(f"domaine « {note.domaine} » inconnu (voir DOMAINES)")
     if note.date:
         try:
             dt.date.fromisoformat(note.date)
         except ValueError:
             note.erreurs.append(f"date invalide « {note.date} » (attendu AAAA-MM-JJ)")
-    texte = re.sub(r"```.*?```", " ", corps, flags=re.DOTALL)
-    note.mots = len(re.findall(r"\w+", texte))
+    prose = re.sub(r"```.*?```", " ", note.corps, flags=re.DOTALL)
+    note.mots = len(re.findall(r"\w+", re.sub(r"<[^>]+>", " ", prose)))
     if note.mots < MIN_MOTS:
         note.erreurs.append(f"{note.mots} mots, minimum {MIN_MOTS} : note trop courte")
+    if re.search(REPERES_MODELE, note.corps):
+        note.erreurs.append("le modèle contient encore des repères <…> à remplacer")
     return note
 
 
-def toutes_les_notes() -> list[Note]:
+def mots_interdits() -> list[str]:
+    if not FICHIER_MOTS_INTERDITS.exists():
+        return []
+    lignes = FICHIER_MOTS_INTERDITS.read_text(encoding="utf-8").splitlines()
+    return [m.strip() for m in lignes if m.strip() and not m.lstrip().startswith("#")]
+
+
+def controler_confidentialite(note: Note) -> list[str]:
+    texte = note.chemin.read_text(encoding="utf-8")
+    alertes = [
+        f"{nom} détecté(e)" for nom, motif in MOTIFS_SECRETS.items() if re.search(motif, texte)
+    ]
+    alertes += [
+        f"mot interdit « {mot} »"
+        for mot in mots_interdits()
+        if re.search(rf"(?i)\b{re.escape(mot)}\b", texte)
+    ]
+    return alertes
+
+
+def notes_publiees() -> list[Note]:
     return [lire_note(p) for p in sorted(DOSSIER_NOTES.rglob("*.md"))]
 
 
-def creer(titre: str, tags: list[str], jour: dt.date | None = None) -> Path:
-    jour = jour or dt.date.today()
-    dossier = DOSSIER_NOTES / f"{jour:%Y}" / f"{jour:%m}"
-    dossier.mkdir(parents=True, exist_ok=True)
-    chemin = dossier / f"{jour.isoformat()}-{slugifier(titre)}.md"
+def notes_en_attente() -> list[Note]:
+    if not DOSSIER_ATTENTE.exists():
+        return []
+    return [lire_note(p) for p in sorted(DOSSIER_ATTENTE.glob("*.md")) if p.name != "README.md"]
+
+
+def doublons(note: Note, publiees: list[Note]) -> list[str]:
+    raisons = []
+    for p in publiees:
+        if slugifier(p.titre) == slugifier(note.titre):
+            raisons.append(f"même titre que {p.relatif}")
+        elif p.empreinte == note.empreinte:
+            raisons.append(f"même contenu que {p.relatif}")
+    return raisons
+
+
+def choisir(candidates: list[Note], publiees: list[Note]) -> Note | None:
+    """Note validée dont le domaine attend depuis le plus longtemps (alternance)."""
+    if not candidates:
+        return None
+    derniere: dict[str, str] = {}
+    for p in publiees:
+        derniere[p.domaine] = max(derniere.get(p.domaine, ""), p.date)
+    dernier_domaine = max(publiees, key=lambda p: (p.date, p.relatif)).domaine if publiees else ""
+    autres = [c for c in candidates if c.domaine != dernier_domaine] or candidates
+    return min(autres, key=lambda c: (derniere.get(c.domaine, ""), c.chemin.name))
+
+
+def creer(titre: str, domaine: str, tags: list[str]) -> Path:
+    if domaine not in DOMAINES:
+        raise ValueError(f"domaine inconnu : {domaine}. Choix : {', '.join(DOMAINES)}")
+    DOSSIER_ATTENTE.mkdir(exist_ok=True)
+    chemin = DOSSIER_ATTENTE / f"{slugifier(titre)}.md"
     if chemin.exists():
-        raise FileExistsError(f"{chemin.relative_to(RACINE)} existe déjà")
+        raise FileExistsError(f"{chemin.relative_to(RACINE).as_posix()} existe déjà")
     chemin.write_text(
-        f"---\ntitre: {titre}\ndate: {jour.isoformat()}\ntags: [{', '.join(tags)}]\n---\n\n"
+        f"---\ntitre: {titre}\ndate: {maintenant().date().isoformat()}\ndomaine: {domaine}\n"
+        f"tags: [{', '.join(tags)}]\nvalide: non\n---\n\n"
         "## Contexte\n\n<Le problème rencontré, dans quel projet.>\n\n"
         "## Ce que j'ai appris\n\n<L'idée clé, en quelques phrases.>\n\n"
         "## Exemple\n\n```\n<code, requête ou script>\n```\n\n"
@@ -103,31 +219,31 @@ def creer(titre: str, tags: list[str], jour: dt.date | None = None) -> Path:
     return chemin
 
 
-def generer_index(notes: list[Note]) -> str:
-    valides = sorted((n for n in notes if not n.erreurs), key=lambda n: n.date, reverse=True)
+def generer_index(publiees: list[Note]) -> str:
+    valides = sorted((n for n in publiees if not n.erreurs), key=lambda n: n.date, reverse=True)
     lignes = [
         "# Index des notes",
         "",
-        f"{len(valides)} notes. Fichier généré par `python scripts/notes.py index` : ne pas le modifier à la main.",
+        (
+            f"{len(valides)} notes. Fichier généré par `python scripts/notes.py index` : "
+            "ne pas le modifier à la main."
+        ),
         "",
-        "## Par mois",
+        "## Par domaine",
         "",
     ]
+    for d in DOMAINES:
+        du_domaine = [n for n in valides if n.domaine == d]
+        liens = ", ".join(f"[{n.titre}]({n.relatif})" for n in du_domaine) or "—"
+        lignes.append(f"- **{d}** ({len(du_domaine)}) : {liens}")
+    lignes += ["", "## Par mois", ""]
     mois_courant = None
     for n in valides:
         mois = n.date[:7]
         if mois != mois_courant:
-            lignes += ["", f"### {mois}", ""] if mois_courant else [f"### {mois}", ""]
+            lignes += ([""] if mois_courant else []) + [f"### {mois}", ""]
             mois_courant = mois
-        lignes.append(f"- {n.date} · [{n.titre}]({n.relatif}) · {', '.join(n.tags)}")
-    lignes += ["", "## Par sujet", ""]
-    par_tag: dict[str, list[Note]] = {}
-    for n in valides:
-        for t in n.tags:
-            par_tag.setdefault(t, []).append(n)
-    for tag in sorted(par_tag):
-        liens = ", ".join(f"[{n.titre}]({n.relatif})" for n in par_tag[tag])
-        lignes.append(f"- **{tag}** ({len(par_tag[tag])}) : {liens}")
+        lignes.append(f"- {n.date} · [{n.titre}]({n.relatif}) · {n.domaine} · {', '.join(n.tags)}")
     return "\n".join(lignes) + "\n"
 
 
@@ -140,77 +256,130 @@ def git(*args: str) -> str:
     return resultat.stdout
 
 
-def fichiers_changes() -> list[Path]:
-    sortie = git("status", "--porcelain", "-uall", "--", "notes")
-    chemins = []
-    for ligne in sortie.splitlines():
-        chemin = ligne[3:].strip().strip('"')
-        if chemin.endswith(".md"):
-            chemins.append(RACINE / chemin)
-    return chemins
+def journaliser(ligne: str, jour: dt.date) -> Path:
+    DOSSIER_JOURNAL.mkdir(exist_ok=True)
+    chemin = DOSSIER_JOURNAL / f"{jour:%Y}.md"
+    if not chemin.exists():
+        chemin.write_text(
+            f"# Journal des publications {jour:%Y}\n\n"
+            "| Date | Note | Domaine | Contrôles |\n|---|---|---|---|\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+    with chemin.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(ligne + "\n")
+    return chemin
 
 
-def publier(pousser: bool) -> int:
-    changes = fichiers_changes()
-    if not changes:
-        print("Aucune note nouvelle ou modifiée : rien à publier.")
+def deja_publie(jour: dt.date) -> bool:
+    return any(p.date == jour.isoformat() for p in notes_publiees())
+
+
+def publier(pousser: bool, essai: bool) -> int:
+    jour = maintenant().date()
+    print(f"[{maintenant():%Y-%m-%d %H:%M %Z}] Publication : début")
+    if deja_publie(jour):
+        print("Une note est déjà publiée aujourd'hui : rien à faire.")
         return 0
-    refusees = 0
-    commits = 0
-    for chemin in changes:
-        if not chemin.exists():
+    publiees = notes_publiees()
+    attente = notes_en_attente()
+    print(
+        f"File d'attente : {len(attente)} note(s), dont {sum(n.valide for n in attente)} validée(s)."
+    )
+    candidates = []
+    for n in attente:
+        if not n.valide:
             continue
-        note = lire_note(chemin)
-        if note.erreurs:
-            refusees += 1
-            print(f"Refusée {note.relatif} : {'; '.join(note.erreurs)}")
-            continue
-        nouvelle = not git("ls-files", "--", note.relatif).strip()
-        git("add", "--", note.relatif)
-        git("commit", "-m", f"note: {'ajoute' if nouvelle else 'complète'} « {note.titre} »")
-        commits += 1
-        print(f"Commit : {note.relatif}")
-    if commits:
-        FICHIER_INDEX.write_text(generer_index(toutes_les_notes()), encoding="utf-8", newline="\n")
-        if git("status", "--porcelain", "--", "INDEX.md").strip():
-            git("add", "INDEX.md")
-            git("commit", "-m", "index: mise à jour")
-        if pousser:
-            git("push")
-            print("Envoyé sur GitHub.")
-    print(f"{commits} note(s) publiée(s), {refusees} refusée(s).")
-    return 1 if refusees and not commits else 0
+        problemes = n.erreurs + doublons(n, publiees) + controler_confidentialite(n)
+        if problemes:
+            print(f"Écartée {n.relatif} : {'; '.join(problemes)}")
+        else:
+            candidates.append(n)
+    note = choisir(candidates, publiees)
+    if note is None:
+        print("Aucune note validée et conforme : aucun commit.")
+        return 0
+    print(f"Retenue : {note.relatif} ({note.domaine})")
+    if essai:
+        print("Mode essai : aucun fichier modifié.")
+        return 0
+
+    dossier = DOSSIER_NOTES / f"{jour:%Y}" / f"{jour:%m}"
+    destination = dossier / f"{jour.isoformat()}-{note.chemin.name}"
+    dossier.mkdir(parents=True, exist_ok=True)
+    contenu = note.chemin.read_text(encoding="utf-8").replace("\r\n", "\n")
+    contenu = re.sub(r"(?m)^date: .*$", f"date: {jour.isoformat()}", contenu, count=1)
+    contenu = re.sub(r"(?m)^valide: .*\n", "", contenu, count=1)
+    destination.write_text(contenu, encoding="utf-8", newline="\n")
+    if git("ls-files", "--", note.relatif).strip():
+        git("rm", "-q", "--", note.relatif)
+    else:
+        note.chemin.unlink()
+    publiee = lire_note(destination)
+    journal = journaliser(
+        f"| {jour.isoformat()} | [{publiee.titre}](../{publiee.relatif}) | {publiee.domaine} | "
+        "en-tête, longueur, doublons, secrets |",
+        jour,
+    )
+    FICHIER_INDEX.write_text(generer_index(notes_publiees()), encoding="utf-8", newline="\n")
+    git("add", "--", publiee.relatif, journal.relative_to(RACINE).as_posix(), "INDEX.md")
+    git("commit", "-q", "-m", f"note({slugifier(publiee.domaine)}): {publiee.titre}")
+    print(f"Commit : {publiee.relatif}")
+    if pousser:
+        git("push", "-q")
+        print("Envoyé sur GitHub.")
+    print("Publication : fin")
+    return 0
+
+
+def verifier() -> int:
+    alertes = 0
+    publiees = notes_publiees()
+    for n in publiees:
+        problemes = n.erreurs + controler_confidentialite(n)
+        if problemes:
+            alertes += 1
+            print(f"KO {n.relatif} : {'; '.join(problemes)}")
+    attente = notes_en_attente()
+    for n in attente:
+        secrets = controler_confidentialite(n)
+        if secrets:
+            alertes += 1
+            print(f"KO {n.relatif} : {'; '.join(secrets)}")
+        etat = "validée" if n.valide else "à relire"
+        print(f"File d'attente · {n.relatif} · {etat} · {'; '.join(n.erreurs) or 'conforme'}")
+    print(f"{len(publiees)} notes publiées, {len(attente)} en attente, {alertes} alerte(s).")
+    return 1 if alertes else 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parseur = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sous = parseur.add_subparsers(dest="commande", required=True)
-    p_nouv = sous.add_parser("nouvelle", help="créer une note à partir du modèle")
+    p_nouv = sous.add_parser("nouvelle", help="créer un brouillon dans file-attente/")
     p_nouv.add_argument("titre")
+    p_nouv.add_argument("--domaine", required=True, choices=DOMAINES)
     p_nouv.add_argument("--tags", default="", help="sujets séparés par des virgules")
-    sous.add_parser("verifier", help="vérifier toutes les notes")
+    sous.add_parser("verifier", help="vérifier les notes publiées et la file d'attente")
     sous.add_parser("index", help="régénérer INDEX.md")
-    p_pub = sous.add_parser("publier", help="commiter les notes valides")
-    p_pub.add_argument("--push", action="store_true", help="envoyer sur GitHub après les commits")
+    p_pub = sous.add_parser("publier", help="publier la prochaine note validée")
+    p_pub.add_argument("--push", action="store_true", help="envoyer sur GitHub après le commit")
+    p_pub.add_argument(
+        "--dry-run", action="store_true", help="afficher le choix sans rien modifier"
+    )
     args = parseur.parse_args(argv)
 
     if args.commande == "nouvelle":
         tags = [t.strip() for t in args.tags.split(",") if t.strip()]
-        chemin = creer(args.titre, tags)
-        print(f"Note créée : {chemin.relative_to(RACINE).as_posix()}")
+        chemin = creer(args.titre, args.domaine, tags)
+        print(f"Brouillon créé : {chemin.relative_to(RACINE).as_posix()} (valide: non)")
         return 0
     if args.commande == "verifier":
-        notes = toutes_les_notes()
-        ko = [n for n in notes if n.erreurs]
-        for n in ko:
-            print(f"KO {n.relatif} : {'; '.join(n.erreurs)}")
-        print(f"{len(notes) - len(ko)}/{len(notes)} notes valides.")
-        return 1 if ko else 0
+        return verifier()
     if args.commande == "index":
-        FICHIER_INDEX.write_text(generer_index(toutes_les_notes()), encoding="utf-8", newline="\n")
+        FICHIER_INDEX.write_text(generer_index(notes_publiees()), encoding="utf-8", newline="\n")
         print("INDEX.md régénéré.")
         return 0
-    return publier(args.push)
+    return publier(args.push, args.dry_run)
 
 
 if __name__ == "__main__":
