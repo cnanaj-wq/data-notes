@@ -1,0 +1,40 @@
+name: Calendrier des contributions
+
+# Relève le calendrier public GitHub pour la vitrine (_data/contributions.json).
+# Le commit est signé github-actions[bot] : il ne compte pas dans les contributions.
+on:
+  schedule:
+    - cron: "15 5 * * *"
+    - cron: "45 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: calendrier
+  cancel-in-progress: false
+
+jobs:
+  relever:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Relever le calendrier public
+        run: python scripts/calendrier.py
+      - name: Enregistrer s'il a changé
+        run: |
+          if git diff --quiet -- _data/contributions.json; then
+            echo "Calendrier inchangé." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/contributions.json
+          git commit -m "calendrier : relevé du $(date -u +%F)"
+          git pull --rebase --quiet
+          git push
+          echo "Calendrier mis à jour." >> "$GITHUB_STEP_SUMMARY"

@@ -1,5 +1,7 @@
 title: Cédric NANA · Technical Insights & Engineering Projects
 description: Du besoin métier à la solution technique. Consultant senior BI & Data, Applied AI Engineering.
+# Adresse de la page Medium : la remplir rend le lien actif sur la vitrine.
+medium_url: ""
 exclude:
   - tests/
   - scripts/
