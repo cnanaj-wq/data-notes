@@ -7,7 +7,11 @@ from pathlib import Path
 DOMAINES = [
     (
         "Business Intelligence",
-        [["QlikView", "Qlik Sense", "Qlik Cloud"], ["Power BI", "Spotfire", "IronPython"]],
+        [
+            ["QlikView", "Qlik Sense", "Qlik Cloud"],
+            ["Power BI", "Spotfire", "IronPython"],
+            ["Augmented BI"],
+        ],
     ),
     (
         "Data Engineering",
@@ -15,7 +19,7 @@ DOMAINES = [
             ["Python", "SQL", "Spark"],
             ["Apache Airflow", "PostgreSQL"],
             ["BigQuery", "Snowflake"],
-            ["ETL", "Medallion"],
+            ["ETL", "Medallion Architecture"],
         ],
     ),
     (
@@ -36,10 +40,23 @@ DOMAINES = [
         ],
     ),
     ("GenAI", [["OpenAI", "Claude", "Mistral", "Ollama"], ["RAG", "pgvector", "Docling"]]),
-    ("Agentic AI", [["LangGraph", "LangChain"], ["MCP", "Agents Hermes"], ["Human-in-the-loop"]]),
+    (
+        "Agentic AI",
+        [
+            ["LangGraph", "LangChain"],
+            ["MCP", "Agents Hermes"],
+            ["Human-in-the-loop"],
+            ["Multi-Agent Orchestration"],
+        ],
+    ),
     (
         "DataOps & Observability",
-        [["CI/CD", "GitHub Actions"], ["Grafana", "Prometheus"], ["OpenTelemetry", "FinOps"]],
+        [
+            ["CI/CD", "GitHub Actions"],
+            ["Grafana", "Prometheus"],
+            ["OpenTelemetry", "FinOps"],
+            ["Root Cause Analysis"],
+        ],
     ),
     (
         "Governance & Security",
@@ -115,7 +132,7 @@ def svg(c: dict) -> str:
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <text x="100" y="135" font-size="28" font-weight="600" fill="#2f81f7" letter-spacing="1.5">DATA &amp; AI SOLUTIONS ENGINEERING</text>
     <text x="100" y="215" font-size="54" font-weight="700" fill="{c["titre"]}">Du besoin métier à la solution technique.</text>
-    <text x="100" y="280" font-size="27" fill="{c["texte"]}">Conception, développement et déploiement de solutions Data &amp; IA appliquées aux métiers.</text>
+    <text x="100" y="280" font-size="27" font-style="italic" fill="{c["texte"]}">Conception, développement et déploiement de solutions Data &amp; IA appliquées aux métiers.</text>
     <rect x="100" y="320" width="1080" height="2" fill="{c["trait"]}"/>
     {chr(10).join("    " + b for b in blocs).strip()}
   </g>

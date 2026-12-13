@@ -1,19 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="701" viewBox="0 0 1280 701">
-  <rect width="1280" height="701" fill="#000000"/>
-  <rect x="40" y="40" width="1200" height="621" rx="28" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="723" viewBox="0 0 1280 723">
+  <rect width="1280" height="723" fill="#000000"/>
+  <rect x="40" y="40" width="1200" height="643" rx="28" fill="#0d1117"/>
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <text x="100" y="135" font-size="28" font-weight="600" fill="#2f81f7" letter-spacing="1.5">DATA &amp; AI SOLUTIONS ENGINEERING</text>
     <text x="100" y="215" font-size="54" font-weight="700" fill="#f0f6fc">Du besoin métier à la solution technique.</text>
-    <text x="100" y="280" font-size="27" fill="#9198a1">Conception, développement et déploiement de solutions Data &amp; IA appliquées aux métiers.</text>
+    <text x="100" y="280" font-size="27" font-style="italic" fill="#9198a1">Conception, développement et déploiement de solutions Data &amp; IA appliquées aux métiers.</text>
     <rect x="100" y="320" width="1080" height="2" fill="#30363d"/>
     <text x="100" y="375" font-size="21" font-weight="600" fill="#f0f6fc">Business Intelligence</text>
     <text x="100" y="403" font-size="16" fill="#7d8590">QlikView · Qlik Sense · Qlik Cloud</text>
     <text x="100" y="425" font-size="16" fill="#7d8590">Power BI · Spotfire · IronPython</text>
+    <text x="100" y="447" font-size="16" fill="#7d8590">Augmented BI</text>
     <text x="370" y="375" font-size="21" font-weight="600" fill="#f0f6fc">Data Engineering</text>
     <text x="370" y="403" font-size="16" fill="#7d8590">Python · SQL · Spark</text>
     <text x="370" y="425" font-size="16" fill="#7d8590">Apache Airflow · PostgreSQL</text>
     <text x="370" y="447" font-size="16" fill="#7d8590">BigQuery · Snowflake</text>
-    <text x="370" y="469" font-size="16" fill="#7d8590">ETL · Medallion</text>
+    <text x="370" y="469" font-size="16" fill="#7d8590">ETL · Medallion Architecture</text>
     <text x="640" y="375" font-size="21" font-weight="600" fill="#f0f6fc">Software Engineering</text>
     <text x="640" y="403" font-size="16" fill="#7d8590">FastAPI · REST API · React</text>
     <text x="640" y="425" font-size="16" fill="#7d8590">Next.js · TypeScript · Tailwind</text>
@@ -30,10 +31,12 @@
     <text x="370" y="547" font-size="16" fill="#7d8590">LangGraph · LangChain</text>
     <text x="370" y="569" font-size="16" fill="#7d8590">MCP · Agents Hermes</text>
     <text x="370" y="591" font-size="16" fill="#7d8590">Human-in-the-loop</text>
+    <text x="370" y="613" font-size="16" fill="#7d8590">Multi-Agent Orchestration</text>
     <text x="640" y="519" font-size="21" font-weight="600" fill="#f0f6fc">DataOps &amp; Observability</text>
     <text x="640" y="547" font-size="16" fill="#7d8590">CI/CD · GitHub Actions</text>
     <text x="640" y="569" font-size="16" fill="#7d8590">Grafana · Prometheus</text>
     <text x="640" y="591" font-size="16" fill="#7d8590">OpenTelemetry · FinOps</text>
+    <text x="640" y="613" font-size="16" fill="#7d8590">Root Cause Analysis</text>
     <text x="910" y="519" font-size="21" font-weight="600" fill="#f0f6fc">Governance &amp; Security</text>
     <text x="910" y="547" font-size="16" fill="#7d8590">Secret Manager · Data Quality</text>
     <text x="910" y="569" font-size="16" fill="#7d8590">RBAC · ABAC · Audit trail</text>
