@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Journal data : une note réelle, publiée automatiquement</h1>
+<h1 align="center">Journal data : une note publiée automatiquement</h1>
 
 <p align="center">
   Mes notes de terrain Qlik, Power BI, Data Engineering, GenAI, Agentic AI et BI augmentée, vérifiées puis envoyées sur GitHub par une tâche planifiée.
