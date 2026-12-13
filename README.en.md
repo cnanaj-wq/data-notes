@@ -8,7 +8,7 @@
 <h1 align="center">Data journal: one real note, published automatically</h1>
 
 <p align="center">
-  My field notes on Qlik, Power BI, Data Engineering and AI, checked and pushed to GitHub by a scheduled task. Notes are written in French.
+  My field notes on Qlik, Power BI, Data Engineering, GenAI and Agentic AI, checked and pushed to GitHub by a scheduled task. Notes are written in French.
 </p>
 
 <p align="center">

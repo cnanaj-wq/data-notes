@@ -8,7 +8,7 @@
 <h1 align="center">Journal data : une note réelle, publiée automatiquement</h1>
 
 <p align="center">
-  Mes notes de terrain Qlik, Power BI, Data Engineering et IA, vérifiées puis envoyées sur GitHub par une tâche planifiée.
+  Mes notes de terrain Qlik, Power BI, Data Engineering, GenAI et Agentic AI, vérifiées puis envoyées sur GitHub par une tâche planifiée.
 </p>
 
 <p align="center">
