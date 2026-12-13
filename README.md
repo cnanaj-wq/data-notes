@@ -8,10 +8,6 @@
 <h1 align="center">Journal data : une note publiée automatiquement</h1>
 
 <p align="center">
-  Mes notes de terrain Qlik, Power BI, Data Engineering, GenAI, Agentic AI et BI augmentée, vérifiées puis envoyées sur GitHub par une tâche planifiée.
-</p>
-
-<p align="center">
   <a href="README.md"><img src="img/langue-fr-actif.svg" alt="FR · Français (langue affichée)" height="36"></a>&nbsp;<a href="README.en.md"><img src="img/langue-us.svg" alt="US · English" height="36"></a>
 </p>
 

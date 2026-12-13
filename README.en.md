@@ -8,10 +8,6 @@
 <h1 align="center">Data journal: one note published automatically</h1>
 
 <p align="center">
-  My field notes on Qlik, Power BI, Data Engineering, GenAI, Agentic AI and augmented BI, checked and pushed to GitHub by a scheduled task. Notes are written in French.
-</p>
-
-<p align="center">
   <a href="README.md"><img src="img/langue-fr.svg" alt="FR · Français" height="36"></a>&nbsp;<a href="README.en.md"><img src="img/langue-us-actif.svg" alt="US · English (current language)" height="36"></a>
 </p>
 
