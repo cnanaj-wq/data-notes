@@ -35,8 +35,6 @@ python scripts/notes.py nouvelle "Airflow : relancer une tâche sans tout le DAG
 git add file-attente ; git commit -m "brouillon : Airflow" ; git push
 ```
 
-Résultat attendu : à 19 h (heure de Paris), GitHub Actions publie la note dans `notes/AAAA/MM/` avec un commit `note(data-engineering): …`. Voir avant ce qui partira ce soir : `python scripts/notes.py publier --dry-run`.
-
 ## Choisis ta prochaine étape
 
 | Tu veux… | Va ici |

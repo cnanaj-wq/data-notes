@@ -35,8 +35,6 @@ python scripts/notes.py nouvelle "Airflow: rerun one task without the whole DAG"
 git add file-attente ; git commit -m "draft: Airflow" ; git push
 ```
 
-Expected result: at 7 pm Paris time, GitHub Actions publishes the note under `notes/YYYY/MM/` with a `note(data-engineering): …` commit. Preview tonight's pick: `python scripts/notes.py publier --dry-run`.
-
 ## Pick your next step
 
 | You want to… | Go here |
