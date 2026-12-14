@@ -1,12 +1,11 @@
 ---
 titre: Ingestion de documents cloud-first — Cloud Run Job, Cloudflare R2 et aucun secret dans Git
-date: 2026-12-13
+date: 2026-12-14
 domaine: Cloud Engineering
 tags: [gcp, cloud-run, cloudflare-r2, docling, secret-manager, docker]
 statut: en cours
 medium: non
 depot: https://github.com/cnanaj-wq/RAG-Enterprise-Lab
-valide: oui
 ---
 
 ## 1. Problématique
@@ -31,9 +30,9 @@ env:
 
 ## 4. Architecture ou implémentation
 
-![Ingestion cloud-first : R2, Cloud Run Job, R2, PostgreSQL et pgvector](../img/notes/ingestion-cloud-first.svg)
+![Ingestion cloud-first : R2, Cloud Run Job, R2, PostgreSQL et pgvector](../../../img/notes/ingestion-cloud-first.svg)
 
-Schéma modifiable : [ingestion-cloud-first.drawio](../img/notes/ingestion-cloud-first.drawio).
+Schéma modifiable : [ingestion-cloud-first.drawio](../../../img/notes/ingestion-cloud-first.drawio).
 
 Cloud Build construit l'image du worker et la publie dans Artifact Registry ; le job la référence par son empreinte (`@sha256`), ce qui garantit que l'image exécutée est bien celle qui a été construite. Le job est limité à 15 minutes, 2 processeurs et 8 Go de mémoire, sans redémarrage automatique. PyTorch est installé dans sa version CPU, car le job n'a pas de GPU. Les textes extraits alimentent ensuite PostgreSQL avec l'extension pgvector. Cloud Shell sert à administrer et diagnostiquer, il ne fait pas partie de l'exécution.
 

@@ -25,9 +25,9 @@ env:
 
 ## 4. Architecture or implementation
 
-![Cloud-first ingestion: R2, Cloud Run Job, R2, PostgreSQL and pgvector](../img/notes/ingestion-cloud-first.en.svg)
+![Cloud-first ingestion: R2, Cloud Run Job, R2, PostgreSQL and pgvector](../../../img/notes/ingestion-cloud-first.en.svg)
 
-Editable diagram: [ingestion-cloud-first.en.drawio](../img/notes/ingestion-cloud-first.en.drawio).
+Editable diagram: [ingestion-cloud-first.en.drawio](../../../img/notes/ingestion-cloud-first.en.drawio).
 
 Cloud Build builds the worker image and publishes it to Artifact Registry; the job references it by digest (`@sha256`), which guarantees that the image that runs is the one that was built. The job is limited to 15 minutes, 2 CPUs and 8 GB of memory, with no automatic restart. PyTorch is installed in its CPU version, since the job has no GPU. The extracted text then feeds PostgreSQL with the pgvector extension. Cloud Shell is used to administer and troubleshoot; it is not part of the execution.
 
