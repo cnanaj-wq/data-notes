@@ -1,6 +1,6 @@
 ---
 titre: Convertir des expressions Spotfire en Qlik avec Mistral — ne croire que ce que Qlik calcule
-date: 2026-12-13
+date: 2026-12-15
 domaine: GenAI
 tags: [mistral, llm, qlik-sense, spotfire, set-analysis, evaluation]
 statut: terminé
@@ -8,7 +8,6 @@ medium: oui
 medium_priorite: 5
 medium_sujet: LLM-Assisted BI Migration — Trust Execution, Not Generation
 depot: https://github.com/cnanaj-wq/mistral-ai
-valide: oui
 ---
 
 ## 1. Problématique
@@ -25,9 +24,9 @@ Une expression convertie n'est acceptée que si, exécutée dans Qlik Sense, ell
 
 ## 4. Architecture ou implémentation
 
-![Conversion par Mistral, exécution dans Qlik Sense et comparaison à la valeur attendue](../img/notes/conversion-verifiee-mistral.svg)
+![Conversion par Mistral, exécution dans Qlik Sense et comparaison à la valeur attendue](../../../img/notes/conversion-verifiee-mistral.svg)
 
-Schéma modifiable : [conversion-verifiee-mistral.drawio](../img/notes/conversion-verifiee-mistral.drawio).
+Schéma modifiable : [conversion-verifiee-mistral.drawio](../../../img/notes/conversion-verifiee-mistral.drawio).
 
 L'appel à l'API n'utilise que la bibliothèque standard de Python. Après deux corrections sans succès, l'expression revient à l'expert BI, qui la réécrit à la main.
 

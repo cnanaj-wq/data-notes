@@ -17,9 +17,9 @@ A converted expression is accepted only if, when run in Qlik Sense, it returns t
 
 ## 4. Architecture or implementation
 
-![Conversion by Mistral, execution in Qlik Sense and comparison with the expected value](../img/notes/conversion-verifiee-mistral.en.svg)
+![Conversion by Mistral, execution in Qlik Sense and comparison with the expected value](../../../img/notes/conversion-verifiee-mistral.en.svg)
 
-Editable diagram: [conversion-verifiee-mistral.en.drawio](../img/notes/conversion-verifiee-mistral.en.drawio).
+Editable diagram: [conversion-verifiee-mistral.en.drawio](../../../img/notes/conversion-verifiee-mistral.en.drawio).
 
 The API call only uses the Python standard library. After two unsuccessful corrections, the expression goes back to the BI expert, who rewrites it by hand.
 
