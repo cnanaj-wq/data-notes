@@ -1,6 +1,6 @@
 ---
 titre: Migration Spotfire vers Qlik Sense — contrôler chaque valeur, pas seulement chaque formule
-date: 2026-12-13
+date: 2026-12-16
 domaine: Business Intelligence
 tags: [qlik-sense, spotfire, migration, sql, qualite-des-donnees]
 statut: terminé
@@ -8,7 +8,6 @@ medium: oui
 medium_priorite: 4
 medium_sujet: Spotfire to Qlik Sense — Automated Regression Testing
 depot: https://github.com/cnanaj-wq/migration-spotfire-qlik-sense
-valide: oui
 ---
 
 ## 1. Problématique
